@@ -90,17 +90,18 @@ def bool_(a,bb,op='DIFFERENCE'):
     return r
 def conm(m,n): m.materials.append(MAT[n]);return m
 def inv(a): return math.tan(a)-a
-def ingranaggio(z,mod,w,foro,razze=True):
+def ingranaggio(z,mod,w,foro,razze=True,eli=0):
     rp=z*mod/2;rb=rp*cos(math.radians(20));rt=rp+mod*.95;rf=rp-1.2*mod;ht=pi/(2*z)*.96;a0=inv(math.radians(20));P=[]
     def h(r): return ht+a0-(inv(math.acos(rb/r)) if r>rb else 0)
     F=[max(rf,rb)*1.0005]+[rb+(rt-rb)*q for q in (.35,.7,1)] if rb>rf else [rf*1.0005]+[rf+(rt-rf)*q for q in (.35,.7,1)]
     for i in range(z):
         c=2*pi*i/z;P.append((rf,c-pi/z))
         P+=[(rf,c-h(F[0])*1.12)]+[(r,c-h(r)) for r in F]+[(r,c+h(r)) for r in F[::-1]]+[(rf,c+h(F[0])*1.12)]
-    A=lambda x,k: [(x,(r-k)*cos(a),(r-k)*sin(a)) for r,a in P];R=lambda x,r:[(x,r*cos(a),r*sin(a)) for _,a in P]
+    tw=eli*math.tan(math.radians(24))/rp   # dentatura elicoidale
+    A=lambda x,k: [(x,(r-k)*cos(a+tw*x),(r-k)*sin(a+tw*x)) for r,a in P];R=lambda x,r:[(x,r*cos(a+tw*x),r*sin(a+tw*x)) for _,a in P]
     s=.0006;h2=w/2;rr=rf-mod*1.1;hb=min(foro*1.55,rr*.8);we=w*.16 if razze and rr-hb>.006 else h2
     mezzo=[A(h2-s,0),A(h2,s),R(h2,rr),R(we,rr-.001),R(we,hb+.001),R(h2,hb),R(h2,foro)]
-    return anelli([[(-p[0],p[1],p[2]) for p in a] for a in mezzo[::-1]]+mezzo,True)
+    return anelli([A(-h2+s,0),A(-h2,s),R(-h2,rr),R(-we,rr-.001),R(-we,hb+.001),R(-h2,hb),R(-h2,foro)][::-1]+mezzo,True)
 def ruota2(t1,z1,z2,psi):
     """angolo della ruota condotta perche i denti ingranino (psi: direzione 1->2)"""
     return psi+pi-pi/z2+(psi-t1)*z1/z2

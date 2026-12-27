@@ -12,19 +12,21 @@ TIT=[ # t0,t1,titolo,sottotitolo
  (4.3,7.85,('Sotto la carrozzeria','Under the bodywork'),None,58),(8.3,19.8,('Motore V8 biturbo 5.0','5.0 twin-turbo V8'),None,58),
  (20.3,27.8,('Light Speed Transmission','Light Speed Transmission'),None,58),(28.3,32.8,('Sospensioni Triplex e freni','Triplex suspension and brakes'),None,58),
  (33.3,36.7,('Aerodinamica','Aerodynamics'),None,58),(37.,38.85,('Telaio','Chassis'),None,58)]
+RAPP={1:4.7200,2:3.6441,3:2.8744,4:2.2500,7:1.0783}   # targhetta di un cambio di serie
 def marcia(t):
-    n=[g for t0,g in ((20,1),(21.9,2),(23.3,3),(24.7,7),(26.3,4)) if t>=t0][-1];return (f'{n}ª di 9',f'{n} of 9')
+    n=[g for t0,g in ((20,1),(21.9,2),(23.3,3),(24.7,7),(26.3,4)) if t>=t0][-1];r=f'{RAPP[n]:.3f}';o={1:'st',2:'nd',3:'rd'}.get(n,'th');return (f"{n}ª, rapporto {r.replace('.',',')}",f'{n}{o}, ratio {r}')
+NOTE=[(8.4,19.8,('Ricostruito da foto e dati Koenigsegg','Rebuilt from Koenigsegg photos and data')),(20.4,27.8,('Ingranaggi dal brevetto US 2022/0128127','Gears from patent US 2022/0128127')),(28.4,32.8,('Ricostruite da foto Koenigsegg','Rebuilt from Koenigsegg photos')),(33.4,36.7,('Flussi d’aria illustrativi','Illustrative airflow')),(37.1,38.8,('Forma indicativa','Indicative shape'))]
 ETI=[ # t0,t1,ancora,(x,y) testo,allineamento,nome,dato
  (4.8,6.2,'v8',(600,560),'l',('Motore V8','V8 engine'),None),(4.9,6.2,'mono',(470,1420),'l',('Monoscocca in carbonio','Carbon monocoque'),None),(4.7,6.2,'lst',(70,560),'l',('Cambio','Gearbox'),None),
  (8.7,10.0,'plenum',(470,1480),'l',('Aspirazione in carbonio','Carbon intake manifold'),None),
- (10.9,13.6,'plenum',(70,1420),'l',('Potenza','Power output'),('1.280 CV a benzina, 1.600 CV con E85','1,280 hp on petrol, 1,600 hp on E85')),
- (14.1,16.5,'valvole',(640,540),'l',('Valvole','Valves'),('4 per cilindro','4 per cylinder')),
- (14.4,16.5,'albero',(64,1370),'l',('Albero piatto a 180°','Flat-plane crankshaft'),('12,5 kg','12.5 kg')),
- (14.7,16.5,'pistone',(620,1520),'l',('Pistoni e bielle','Pistons and rods'),('Fino a 8.500 giri/min','Up to 8,500 rpm')),
- (17.4,19.7,'turbo',(70,1440),'l',('Turbocompressore','Turbocharger'),('Uno dei due','One of two')),
+ (10.4,12.1,'blocco',(70,1420),'l',('Potenza','Power output'),('1.280 CV a benzina, 1.600 CV con E85','1,280 hp on petrol, 1,600 hp on E85')),
+ (14.1,16.3,'valvole',(640,540),'l',('Valvole','Valves'),('4 per cilindro','4 per cylinder')),
+ (14.3,16.3,'albero',(64,1370),'l',('Albero piatto a 180°','Flat-plane crankshaft'),('14,9 kg','14.9 kg')),
+ (14.5,16.3,'pistone',(560,1520),'l',('Pistone e biella','Piston and rod'),('296 g e 540 g','296 g and 540 g')),
+ (17.8,19.7,'turbo',(70,1440),'l',('Turbocompressore','Turbocharger'),('Cuscinetti ceramici a sfere','Ceramic ball bearings')),
  (20.6,24.1,'alberoA',(620,540),'l',('Albero d’ingresso','Input shaft'),None),(20.8,24.1,'alberoB',(560,1370),'l',('Albero intermedio','Intermediate shaft'),None),(21.0,24.1,'alberoC',(70,1440),'l',('Albero d’uscita','Output shaft'),None),
- (24.4,27.75,'frizione',(600,1400),'l',('Frizioni multidisco','Multi-disc clutches'),('7 in tutto','7 in total')),(24.5,27.75,'marcia',(70,1400),'l',('Marcia inserita','Gear engaged'),marcia),(24.6,27.75,'cassa',(640,540),'l',('Peso del cambio','Gearbox weight'),('90 kg','90 kg')),
- (29.1,31.1,'triplex',(400,540),'l',('Ammortizzatore Triplex','Triplex damper'),('Contrasta lo schiacciamento','Resists squat under load')),(29.3,31.1,'ammortizzatore',(70,1420),'l',('Ammortizzatore ruota','Wheel damper'),None),
+ (24.4,27.75,'frizione',(600,1400),'l',('Frizioni a bagno d’olio','Wet clutches'),('7 in tutto','7 in total')),(24.5,27.75,'marcia',(70,1540),'l',('Marcia inserita','Gear engaged'),marcia),(24.6,27.75,'cassa',(640,540),'l',('Peso del cambio','Gearbox weight'),('90 kg','90 kg')),
+ (29.1,31.1,'triplex',(400,520),'l',('Ammortizzatore Triplex','Triplex damper'),('Contrasta lo schiacciamento','Resists squat under load')),(29.3,31.1,'ammortizzatore',(70,1420),'l',('Ammortizzatore ruota','Wheel damper'),None),(29.5,31.1,'zeta',(600,1480),'l',('Barra antirollio a Z','Z-shaped anti-roll bar'),None),
  (31.75,32.85,'disco',(500,1460),'l',('Disco carboceramico','Carbon-ceramic disc'),None),(31.65,32.85,'pinza',(70,1330),'l',('Pinza freno','Brake caliper'),None),
  (33.8,36.4,'ala',(70,560),'l',('Ala posteriore attiva','Active rear wing'),None),(34.0,36.4,'splitter',(560,1420),'l',('Splitter anteriore','Front splitter'),None),
  (34.8,36.4,'carico',(560,560),'l',('Carico aerodinamico','Downforce'),('Fino a 1.400 kg','Up to 1,400 kg')),
@@ -86,8 +88,7 @@ def fotogramma(im,f):
             a=es(t,t0,t0+.5)*(1-es(t,t1-.3,t1));dx=22*(1-es(t,t0,t0+.6));y=230;h=int(sz*1.12+(52 if su else 0));k=es(t,t0,t0+.4)*(1-es(t,t1-.3,t1));lt=max(testo(ti[LG],700,sz,SC)[0].shape[1],testo(su[LG],400,42,GR)[0].shape[1] if su else 0);targa(im,52,y-12,100+lt+20,y+h+22,a);cv2.rectangle(im,(70,y+6),(76,y+6+int((h-6)*k)),AR,-1)
             metti(im,ti[LG],700,sz,SC,100+dx,y-4,a)
             if su: metti(im,su[LG],400,42,GR,102+dx,y+sz*1.16,a)
-    a=es(t,8.4,8.9)*(1-es(t,38.5,38.9))
-    s=('Rappresentazione semplificata','Simplified representation')[LG];metti(im,s,400,28,GR,70,342,a)
+    for t0,t1,nn in NOTE: metti(im,nn[LG],400,28,GR,70,342,es(t,t0,t0+.5)*(1-es(t,t1-.3,t1)))
     a=es(t,43.3,43.8);lim=(236,237,239)
     for i,s in enumerate((('Modello auto: "2020 Konigsegg Jesko"','Car model: "2020 Konigsegg Jesko"'),('di SRT Performance (Sketchfab), CC BY 4.0, modificato','by SRT Performance (Sketchfab), CC BY 4.0, modified'),('Progetto indipendente, non affiliato a Koenigsegg','Independent project, not affiliated with Koenigsegg'))): metti(im,s[LG],400,30,GR,70,1400+i*44,a)
     # passaggi morbidi tra le scene
@@ -104,7 +105,7 @@ if __name__=='__main__':
             else:
                 r=sp.run(['ffmpeg','-loglevel','error','-ss',str((f%60)/24),'-i',P('lavoro',f'b{f//60:02d}.mp4'),'-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout;im=np.frombuffer(r,np.uint8).reshape(1280,720,3)
             T.append(cv2.resize(fotogramma(im,f),(540,960),interpolation=cv2.INTER_AREA))
-        n=4;T+= [np.zeros_like(T[0])]*(-len(T)%n);cv2.imwrite(sys.argv[4],cv2.cvtColor(np.vstack([np.hstack(T[i:i+n]) for i in range(0,len(T),n)]),cv2.COLOR_RGB2BGR),[1,88])
+        n=6;T+= [np.zeros_like(T[0])]*(-len(T)%n);cv2.imwrite(sys.argv[4],cv2.cvtColor(np.vstack([np.hstack(T[i:i+n]) for i in range(0,len(T),n)]),cv2.COLOR_RGB2BGR),[1,88])
     else:
         open('/tmp/l.txt','w').write(''.join(f"file '{os.path.abspath(P('lavoro','b%02d.mp4'%i))}'\n" for i in range(18)))
         i=sp.Popen(['ffmpeg','-loglevel','error','-f','concat','-safe','0','-i','/tmp/l.txt','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=sp.PIPE)
