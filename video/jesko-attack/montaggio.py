@@ -63,12 +63,12 @@ def fotogramma(im,f):
         if not t0<=t<=t1: continue
         q=es(t,t0,t0+.45);a=es(t,t0+.25,t0+.6)*(1-es(t,t1-.25,t1));u=1-es(t,t1-.25,t1);x,y=A[f][an];x*=W;y*=H
         n=no[LG];d=da(t)[LG] if callable(da) else da[LG] if da else None
-        lw=max(testo(n,600,40,SC)[0].shape[1],testo(d,700,44,AS)[0].shape[1] if d else 0);tx=min(tx,W-64-lw);vv.append((x,y,tx,ty,lw,q,a,u,n,d))
-    for x,y,tx,ty,lw,q,a,u,n,d in vv: targa(im,tx-16,ty-6,tx+lw+14,ty+(132 if d else 72),a)
+        lw=max(testo(n,600,40,SC)[0].shape[1],testo(d,700,44,AS)[0].shape[1] if d else 0);tx=min(tx,W-64-lw);xm=A[int((t0+t1)/2*FPS)][an][0]*W;ex=tx if xm<tx+lw/2 else tx+lw;vv.append((x,y,tx,ty,lw,q,a,u,n,d,ex))
+    for x,y,tx,ty,lw,q,a,u,n,d,ex in vv: targa(im,tx-16,ty-6,tx+lw+14,ty+(132 if d else 72),a)
     if vv:
         lay=np.zeros((H,W),np.uint8);Z=16;pt=lambda x,y:(int(round(x*Z)),int(round(y*Z)))
-        for x,y,tx,ty,lw,q,a,u,n,d in vv:
-            by=ty+62;ex=tx if x<tx+lw/2 else tx+lw;ox=tx+lw if ex==tx else tx;c=int(255*u)
+        for x,y,tx,ty,lw,q,a,u,n,d,ex in vv:
+            by=ty+62;ox=tx+lw if ex==tx else tx;c=int(255*u)
             l1=np.hypot(ex-x,by-y);l2=lw;tot=l1+l2;z=q*tot;k=min(1,z/l1);cv2.line(lay,pt(x,y),pt(x+(ex-x)*k,y+(by-y)*k),c,3,cv2.LINE_AA,4)
             if z>l1: k=(z-l1)/l2;cv2.line(lay,pt(ex,by),pt(ex+(ox-ex)*k,by),c,3,cv2.LINE_AA,4)
             cv2.circle(lay,pt(x,y),int(8*Z*min(1,q*3)),c,-1,cv2.LINE_AA,4)
@@ -78,7 +78,7 @@ def fotogramma(im,f):
             S=np.s_[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1];R=im[S].astype(np.float32)
             for mk,co in ((al,(255,120,30)),(lay,AR)): k=(mk[S].astype(np.float32)/255)[...,None];R=R*(1-k)+A8(co)*k
             im[S]=(R+.5).astype(np.uint8)
-        for x,y,tx,ty,lw,q,a,u,n,d in vv:
+        for x,y,tx,ty,lw,q,a,u,n,d,ex in vv:
             metti(im,n,600,40,SC,tx,ty+6,a)
             if d: metti(im,d,700,44,AS,tx,ty+70,a)
     for t0,t1,ti,su,sz in TIT:
