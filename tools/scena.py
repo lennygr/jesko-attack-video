@@ -234,12 +234,12 @@ from base import _k
 # ================================================================= ancore per le etichette
 def ancore():
     ci=lambda o,p=(0,0,0): o.matrix_world@Vector(p)
-    return {'plenum':ci(E,(-.12,-.08,.385)),'pistone':ci(MM['pist'][5][0],(0,.0,0)),'albero':ci(E,(.055,0,-.055)),'valvole':ci(E,(-.05,*K.U('B',K.DK+.0985,.034))),
-     'turbo':ci(MM['gir'][1],(.042,0,0)),'blocco':ci(E,(.12,-.17,.1)),
+    return {'plenum':ci(E,(-.12,-.08,.385)),'pistone':ci(MM['pist'][5][0],(0,.0,0)),'albero':ci(E,(0,-.028,0)),'valvole':ci(MM['valv'][6][0],(0,.03,-.003)),
+     'turbo':ci(MM['gir'][0],(.042,0,0)),'blocco':ci(E,(.12,-.17,.1)),
      'alberoA':ci(G,(.186,0,K.YA)),'alberoB':ci(G,(.045,0,-.013)),'alberoC':ci(G,(-.0,0,K.YC)),'frizione':ci(MC['fr'][4][0],(.01,-.0,.04)),'marcia':ci(G,(-.325,0,K.YC)),
      'triplex':ci(SP,(0,0,.70)),'ammortizzatore':ci(SP,(.0915,-.12,.685)),'disco':ci(MS['l'][1]['K'],(.09,.105,-.125)),'pinza':ci(MS['l'][1]['pz'],(-.18,.138,.03)),
      'ala':ci(PZ['ala'],(-1.95,-.55,1.06)),'splitter':ci(PZ['muso'],(2.2,-.6,.16)),'monoscocca':ci(TE,(.35,-.68,.35)),
-     'faro':ci(PZ['muso'],(1.95,-.66,.60)),'v8':ci(E,(0,-.15,.2)),'lst':ci(G,(-.05,-.05,.1)),'mono':ci(TE,(.3,-.68,.3)),'vite':ci(MM['viti'][4][0])}
+     'cassa':ci(G,(.183,.06,-.17)),'carico':ci(FR[3][0],(.0,0,0)),'faro':ci(PZ['muso'],(1.95,-.66,.60)),'v8':ci(E,(0,-.15,.2)),'lst':ci(G,(-.05,-.05,.1)),'mono':ci(TE,(.3,-.68,.3)),'vite':ci(MM['viti'][4][0])}
 def proietta():
     from bpy_extras.object_utils import world_to_camera_view as w
     bpy.context.view_layer.update();return {k:[round(w(S,CAM,p).x,5),round(1-w(S,CAM,p).y,5)] for k,p in ancore().items()}
