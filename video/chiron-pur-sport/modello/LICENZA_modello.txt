@@ -1,0 +1,5 @@
+"2021 Bugatti Chiron Pur Sport" di Ddiaz Design
+https://sketchfab.com/3d-models/2021-bugatti-chiron-pur-sport-f791c209b88249e9856a552672b64fea
+Licenza: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): attribuzione, solo uso non commerciale, opere derivate con la stessa licenza.
+Copia ottenuta da https://github.com/chris-wozniczek/chiron-pur-sport (gia' modificata li': materiali, divisione di porte e cofano motore).
+Modifiche qui: divisione in pannelli, materiali, animazione.

@@ -24,4 +24,15 @@ Modello auto: This work is based on ["2020 Konigsegg Jesko"](https://sketchfab.c
 
 Progetto indipendente, non affiliato a Koenigsegg Automotive AB. Dati: koenigsegg.com, autozine.org, gardnerweb.com.
 
+### chiron-pur-sport
+Com'è fatta la Bugatti Chiron Pur Sport, 45 secondi. Le parti meccaniche sono ricostruzioni, non CAD originali:
+
+- **Motore W16:** alesaggio e corsa 86 mm, interasse 73 mm, due bancate VR8 a 90° con 15° tra le file, ordine di accensione 1-14-9-4-7-12-15-6-13-8-3-16-11-2-5-10, da cui derivano gli otto perni a 45°. Turbo, scarichi, tubi e collettori disposti come nelle [foto Bugatti](https://newsroom.bugatti.com/press-releases/bugatti-w16-engine-the-last-of-its-kind). Interni e misure restanti stimati.
+- **Cambio:** disposizione dal [disegno Bugatti del 2004](https://newsroom.bugatti.com/press-releases/the-world-s-first-twin-clutch-gearbox-with-seven-speeds), che mostra il cambio della Veyron. I denti sono calcolati dalle velocità per marcia della [scheda tecnica Pur Sport](https://bugatti-newsroom.imgix.net/6673ed80bde16a1e5495301d/211122_BU_Chiron%20Pur%20Sport_ENG-1.pdf); i rapporti reali non sono pubblicati. Settima e retromarcia stimate.
+- **Sospensioni, trazione, telaio, flussi d'aria:** forme indicative; dischi e numero di pistoncini dai dati Bugatti.
+
+Modello auto: ["2021 Bugatti Chiron Pur Sport"](https://sketchfab.com/3d-models/2021-bugatti-chiron-pur-sport-f791c209b88249e9856a552672b64fea) di [Ddiaz Design](https://sketchfab.com/ddiaz-design), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), modificato. **Il video che ne deriva ha la stessa licenza: niente uso commerciale.**
+
+Progetto indipendente, non affiliato a Bugatti.
+
 Font: Inter, licenza in `comune/font/`.
