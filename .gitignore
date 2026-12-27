@@ -1,4 +1,5 @@
 __pycache__/
 *.png
-/grezzi/
-/finale/
+*.blend
+lavoro/
+pronti/

@@ -1,20 +1,26 @@
+# Avvio: modificare RENDER.txt ("cartella-video numero-blocchi [nota]") e fare push.
+# Il video finito si scarica dalla pagina dell'esecuzione, sezione Artifacts.
 name: render
 on:
   push: {branches: [main], paths: [RENDER.txt]}
 permissions: {contents: read}
+concurrency: {group: render, cancel-in-progress: true}
 jobs:
   piano:
     runs-on: ubuntu-latest
-    outputs: {b: "${{ steps.x.outputs.b }}"}
+    outputs: {v: "${{ steps.x.outputs.v }}", b: "${{ steps.x.outputs.b }}"}
     steps:
       - uses: actions/checkout@v4
       - id: x
-        run: echo "b=$(python3 -c "import json;print(json.dumps([int(x) for x in open('RENDER.txt').read().split()]))")" >> $GITHUB_OUTPUT
+        run: |
+          read V N _ < RENDER.txt; test -f "video/$V/scena.py"
+          echo "v=$V" >> $GITHUB_OUTPUT; echo "b=$(python3 -c "import json;print(json.dumps(list(range(int('$N')))))")" >> $GITHUB_OUTPUT
   render:
     needs: piano
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy: {fail-fast: false, max-parallel: 18, matrix: {b: "${{ fromJson(needs.piano.outputs.b) }}"}}
+    env: {B: "${{ matrix.b }}", V: "${{ needs.piano.outputs.v }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,8 +29,27 @@ jobs:
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
           pip install -q bpy==5.3.1 scipy
       - run: |
-          B=${{ matrix.b }}; python tools/scena.py render $((B*60)) $((B*60+60)) $PWD/out 1280 32 2>&1 | grep -E 'FOTOGRAMMA|rror|Trace' 
+          python "video/$V/scena.py" render $((B*60)) $((B*60+60)) $PWD/out 2>&1 | grep -E 'FOTOGRAMMA|rror|Trace'
           test $(ls out | wc -l) = 60
           ffmpeg -loglevel error -framerate 24 -start_number $((B*60)) -i out/f%04d.png -c:v libx264 -preset slow -crf 9 -pix_fmt yuv444p $(printf 'b%02d.mp4' $B)
       - uses: actions/upload-artifact@v4
-        with: {name: "b${{ matrix.b }}", path: "b*.mp4", retention-days: 14}
+        with: {name: "blocco-${{ matrix.b }}", path: "b*.mp4", retention-days: 7}
+  montaggio:
+    needs: [piano, render]
+    runs-on: ubuntu-latest
+    env: {V: "${{ needs.piano.outputs.v }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "blocco-*", merge-multiple: true, path: "video/${{ needs.piano.outputs.v }}/lavoro"}
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
+          pip install -q bpy==5.3.1 scipy opencv-python-headless pillow
+          cd "video/$V"; python scena.py ancore lavoro/ancore.json >/dev/null
+          python musica.py lavoro/m.wav; ffmpeg -y -loglevel error -i lavoro/m.wav -af "volume=-3.1dB,alimiter=limit=0.84:level=false" -ar 48000 lavoro/musica.wav
+          mkdir pronti; for l in it en; do python montaggio.py $l "pronti/${V}_$l.mp4"; python controllo.py "pronti/${V}_$l.mp4"; done
+          ffprobe -v error -show_entries stream=codec_name,width,height,duration -of csv pronti/${V}_it.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ needs.piano.outputs.v }}", path: "video/${{ needs.piano.outputs.v }}/pronti", retention-days: 90}
