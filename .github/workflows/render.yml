@@ -1,0 +1,30 @@
+name: render
+on:
+  push: {branches: [main], paths: [RENDER.txt]}
+permissions: {contents: read}
+jobs:
+  piano:
+    runs-on: ubuntu-latest
+    outputs: {b: "${{ steps.x.outputs.b }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: echo "b=$(python3 -c "import json;print(json.dumps([int(x) for x in open('RENDER.txt').read().split()]))")" >> $GITHUB_OUTPUT
+  render:
+    needs: piano
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, max-parallel: 18, matrix: {b: "${{ fromJson(needs.piano.outputs.b) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
+          pip install -q bpy==5.3.1 scipy
+      - run: |
+          B=${{ matrix.b }}; python tools/scena.py render $((B*60)) $((B*60+60)) $PWD/out 1280 32 2>&1 | grep -E 'FOTOGRAMMA|rror|Trace' 
+          test $(ls out | wc -l) = 60
+          ffmpeg -loglevel error -framerate 24 -start_number $((B*60)) -i out/f%04d.png -c:v libx264 -preset slow -crf 9 -pix_fmt yuv444p $(printf 'b%02d.mp4' $B)
+      - uses: actions/upload-artifact@v4
+        with: {name: "b${{ matrix.b }}", path: "b*.mp4", retention-days: 14}
