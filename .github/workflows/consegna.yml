@@ -1,0 +1,20 @@
+# Autorizzato dall'utente in chat: salva il video finito nel ramo "consegna", per poterlo allegare.
+# Avvio: scrivere in CONSEGNA.txt "id-esecuzione nome-video lingua" e fare push.
+name: consegna
+on:
+  push: {branches: [main], paths: [CONSEGNA.txt]}
+permissions: {contents: write, actions: read}
+jobs:
+  consegna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          read R N L < CONSEGNA.txt
+          gh run download "$R" -n "$N" -D /tmp/video
+          ls -l /tmp/video
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin refs/heads/consegna; then git checkout -B consegna origin/consegna; else git checkout --orphan consegna; git rm -rfq .; fi
+          cp "/tmp/video/${N}_$L.mp4" .; git add "${N}_$L.mp4"; git commit -m "Video finito: $N ($L)"; git push origin consegna
