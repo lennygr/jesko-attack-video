@@ -117,7 +117,7 @@ def _k(o,ch,v):
     if REC['on']:
         q=REC['last'].get((o.as_pointer(),ch))
         if q is None or q[1]!=v:
-            if q and q[0]<REC['f']-1: o.keyframe_insert(ch,frame=REC['f']-1)
+            if q and q[0]<REC['f']-1: setattr(o,ch,q[1]);o.keyframe_insert(ch,frame=REC['f']-1);setattr(o,ch,v)
             REC['last'][(o.as_pointer(),ch)]=(REC['f'],v);return True
     return False
 def T(o,loc=None,rx=None,sc=None,rot=None):
@@ -127,11 +127,11 @@ def T(o,loc=None,rx=None,sc=None,rot=None):
         if _k(o,ch,v): o.keyframe_insert(ch,frame=REC['f'])
 def col(o,v):
     v=max(0,min(1,v));o.color=(v,0,0,1)
-    if _k(o,'color',round(v,3)): o.keyframe_insert('color',frame=REC['f'])
+    if _k(o,'color',(round(v,3),0,0,1)): o.keyframe_insert('color',frame=REC['f'])
 def vis(g,on):
     for o in GR.get(g,[]):
         if o.hide_render==on: o.hide_render=not on
-        if _k(o,'hide_render',on): o.keyframe_insert('hide_render',frame=REC['f'])
+        if _k(o,'hide_render',not on): o.keyframe_insert('hide_render',frame=REC['f'])
 def val(s,v):
     s.default_value=v
     if _k(s,'default_value',round(v,4) if isinstance(v,float) else v): s.keyframe_insert('default_value',frame=REC['f'])

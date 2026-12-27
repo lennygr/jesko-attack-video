@@ -229,7 +229,7 @@ def posa(f):
     T(LUX,(0,0,0 if auto else .1),sc=(k,k,k))
     for o,en in AR:
         o.data.energy=en*k*k*(1 if auto else .8)*(1-.72*lu)
-        if _k(o,'en',round(o.data.energy,3)): o.data.keyframe_insert('energy',frame=f)
+        if _k(o.data,'energy',round(o.data.energy,3)): o.data.keyframe_insert('energy',frame=f)
 from base import _k
 # ================================================================= ancore per le etichette
 def ancore():
@@ -266,4 +266,4 @@ if __name__=='__main__':
     if a[0]=='blend':
         imposta();REC['on']=True
         for f in range(NF): posa(f)
-        bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(a[1]),compress=True)
+        S.frame_set(0);bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(a[1]),compress=True)
