@@ -104,7 +104,7 @@ if __name__=='__main__':
             else:
                 r=sp.run(['ffmpeg','-loglevel','error','-ss',str((f%60)/24),'-i',P('lavoro',f'b{f//60:02d}.mp4'),'-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout;im=np.frombuffer(r,np.uint8).reshape(1280,720,3)
             T.append(cv2.resize(fotogramma(im,f),(540,960),interpolation=cv2.INTER_AREA))
-        n=2;T+= [np.zeros_like(T[0])]*(-len(T)%n);cv2.imwrite(sys.argv[4],cv2.cvtColor(np.vstack([np.hstack(T[i:i+n]) for i in range(0,len(T),n)]),cv2.COLOR_RGB2BGR),[1,88])
+        n=4;T+= [np.zeros_like(T[0])]*(-len(T)%n);cv2.imwrite(sys.argv[4],cv2.cvtColor(np.vstack([np.hstack(T[i:i+n]) for i in range(0,len(T),n)]),cv2.COLOR_RGB2BGR),[1,88])
     else:
         open('/tmp/l.txt','w').write(''.join(f"file '{os.path.abspath(P('lavoro','b%02d.mp4'%i))}'\n" for i in range(18)))
         i=sp.Popen(['ffmpeg','-loglevel','error','-f','concat','-safe','0','-i','/tmp/l.txt','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=sp.PIPE)
