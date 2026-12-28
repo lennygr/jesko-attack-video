@@ -89,8 +89,8 @@ def fotogramma(im,f):
             metti(im,ti[LG],700,sz,SC,100+dx,y-4,a)
             if su: metti(im,su[LG],400,42,GR,102+dx,y+sz*1.16,a)
     for t0,t1,nn in NOTE: metti(im,nn[LG],400,28,GR,70,342,es(t,t0,t0+.5)*(1-es(t,t1-.3,t1)))
-    a=es(t,43.3,43.8);lim=(236,237,239)
-    for i,s in enumerate((('Modello auto: "2020 Konigsegg Jesko"','Car model: "2020 Konigsegg Jesko"'),('di SRT Performance (Sketchfab), CC BY 4.0, modificato','by SRT Performance (Sketchfab), CC BY 4.0, modified'),('Progetto indipendente, non affiliato a Koenigsegg','Independent project, not affiliated with Koenigsegg'))): metti(im,s[LG],400,30,GR,70,1400+i*44,a)
+    a=es(t,.7,1.2)*(1-es(t,3.45,3.75))   # crediti in apertura, insieme al titolo
+    for i,s in enumerate((('Modello auto: "2020 Konigsegg Jesko"','Car model: "2020 Konigsegg Jesko"'),('di SRT Performance (Sketchfab), CC BY 4.0, modificato','by SRT Performance (Sketchfab), CC BY 4.0, modified'),('Progetto indipendente, non affiliato a Koenigsegg','Independent project, not affiliated with Koenigsegg'))): metti(im,s[LG],400,26,GR,70,1490+i*36,a)
     # passaggi morbidi tra le scene
     v=max([max(0,1-abs(f+.5-c*FPS)/6) for c in TAG]+[0,1-f/12 if f<12 else 0]);
     if v>0: im=cv2.addWeighted(im,1-v,np.broadcast_to(np.array((15,18,23),np.uint8),im.shape).copy(),v,0)
