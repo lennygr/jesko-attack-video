@@ -52,7 +52,7 @@ def fotogramma(im,f):
     for i,g in enumerate(G):
         fine=min(g[-1][2]+.18,G[i+1][0][1]-.02 if i+1<len(G) else 99)
         if not g[0][1]-.03<=t<fine: continue
-        L=[parola(p[0],BI)[3] for p in g];sp_=22;R_=[[]];ll=0
+        L=[parola(p[0],BI)[3] for p in g];sp_=27;R_=[[]];ll=0
         for p,l in zip(g,L):
             if ll+l>900 and R_[-1]: R_.append([]);ll=0
             R_[-1].append((p,l));ll+=l+sp_
@@ -60,7 +60,7 @@ def fotogramma(im,f):
             tot=sum(l for _,l in riga)+sp_*(len(riga)-1);x=(W-tot)/2;y=YS+(j-(len(R_)-1)/2)*104
             for p,l in riga:
                 on=t>=p[1]-.03;u=es(t,p[1]-.03,p[1]+.08);co=(AZ if p[0] in FREDDE else AR if p[0] in CALDE else BI)
-                m,o,c,_=parola(p[0],co if on else BI);metti(im,m,o,c,x-14,y,1. if on else .42,1+.10*np.sin(np.pi*np.clip((t-p[1]+.03)/.16,0,1)) if on else 1.);x+=l+sp_
+                m,o,c,_=parola(p[0],co if on else BI);metti(im,m,o,c,x-14,y,1. if on else .42,1+.05*np.sin(np.pi*np.clip((t-p[1]+.03)/.16,0,1)) if on else 1.);x+=l+sp_
     scritta(im,'xrayanything',600,32,GR,W/2,1700,.8,True)
     return im
 if __name__=='__main__':
@@ -72,6 +72,6 @@ if __name__=='__main__':
         i=sp.Popen(['ffmpeg','-loglevel','error','-f','concat','-safe','0','-i','/tmp/l.txt','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=sp.PIPE)
         o=sp.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-i',P('lavoro','musica.wav'),'-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart','-t','34',sys.argv[2]],stdin=sp.PIPE)
         for f in range(NF):
-            b=i.stdout.read(W*H*3);assert len(b)==W*H*3,f
-            o.stdin.write(fotogramma(np.frombuffer(b,np.uint8).reshape(H,W,3),f).tobytes())
+            b=i.stdout.read(1280*720*3);assert len(b)==1280*720*3,f
+            o.stdin.write(fotogramma(np.frombuffer(b,np.uint8).reshape(1280,720,3),f).tobytes())
         assert not i.stdout.read(1);o.stdin.close();o.wait();print('fatto',sys.argv[2])

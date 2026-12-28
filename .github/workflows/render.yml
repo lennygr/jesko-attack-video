@@ -29,9 +29,10 @@ jobs:
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
           pip install -q bpy==5.3.1 scipy
       - run: |
-          python "video/$V/scena.py" render $((B*60)) $((B*60+60)) $PWD/out 2>&1 | grep -E 'FOTOGRAMMA|rror|Trace'
-          test $(ls out | wc -l) = 60
-          ffmpeg -loglevel error -framerate 24 -start_number $((B*60)) -i out/f%04d.png -c:v libx264 -preset slow -crf 9 -pix_fmt yuv444p $(printf 'b%02d.mp4' $B)
+          BLOCCO=60; FPS=24; [ -f "video/$V/parametri.sh" ] && . "video/$V/parametri.sh"
+          python "video/$V/scena.py" render $((B*BLOCCO)) $((B*BLOCCO+BLOCCO)) $PWD/out 2>&1 | grep -E 'FOTOGRAMMA|rror|Trace'
+          test $(ls out | wc -l) = $BLOCCO
+          ffmpeg -loglevel error -framerate $FPS -start_number $((B*BLOCCO)) -i out/f%04d.png -c:v libx264 -preset slow -crf 9 -pix_fmt yuv444p $(printf 'b%02d.mp4' $B)
       - uses: actions/upload-artifact@v4
         with: {name: "blocco-${{ matrix.b }}", path: "b*.mp4", retention-days: 7}
   montaggio:
@@ -47,9 +48,10 @@ jobs:
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
           pip install -q bpy==5.3.1 scipy opencv-python-headless pillow
-          cd "video/$V"; python scena.py ancore lavoro/ancore.json >/dev/null
-          python musica.py lavoro/m.wav; ffmpeg -y -loglevel error -i lavoro/m.wav -af "volume=-3.1dB,alimiter=limit=0.84:level=false" -ar 48000 lavoro/musica.wav
-          mkdir pronti; for l in it en; do python montaggio.py $l "pronti/${V}_$l.mp4"; python controllo.py "pronti/${V}_$l.mp4"; done
-          ffprobe -v error -show_entries stream=codec_name,width,height,duration -of csv pronti/${V}_it.mp4
+          cd "video/$V"; LINGUE="it en"; GUADAGNO=-3.1dB; [ -f parametri.sh ] && . ./parametri.sh
+          python scena.py ancore lavoro/ancore.json >/dev/null
+          python musica.py lavoro/m.wav; ffmpeg -y -loglevel error -i lavoro/m.wav -af "volume=$GUADAGNO,alimiter=limit=0.84:level=false" -ar 48000 lavoro/musica.wav
+          mkdir pronti; for l in $LINGUE; do python montaggio.py $l "pronti/${V}_$l.mp4"; python controllo.py "pronti/${V}_$l.mp4"; done
+          ffprobe -v error -show_entries stream=codec_name,width,height,duration -of csv "$(ls pronti/*.mp4 | head -1)"
       - uses: actions/upload-artifact@v4
         with: {name: "${{ needs.piano.outputs.v }}", path: "video/${{ needs.piano.outputs.v }}/pronti", retention-days: 90}

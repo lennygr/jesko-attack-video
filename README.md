@@ -35,4 +35,7 @@ Modello auto: ["2021 Bugatti Chiron Pur Sport"](https://sketchfab.com/3d-models/
 
 Progetto indipendente, non affiliato a Bugatti.
 
+### door-lock (xrayanything, pilota)
+Come funziona una serratura a perni, 34 secondi, in inglese. Modello originale, costruito da zero con misure reali: spina 12,98 mm, passo perni 3,96 mm, scatto di profondità 0,381 mm (0,015 pollici, sistema Schlage: [scheda LSA Michigan](https://lsamichigan.org/Tech/KeyBittingSpecifications-TylerJThomas.pdf)). Lo schema con i fori disallineati è volutamente esagerato. Voce sintetica [Kokoro-82M](https://github.com/thewh1teagle/kokoro-onnx) (Apache 2.0); effetti e musica generati da `musica.py`.
+
 Font: Inter, licenza in `comune/font/`.
