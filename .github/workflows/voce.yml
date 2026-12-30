@@ -1,0 +1,36 @@
+# Genera la voce e i tempi delle parole e li salva nel ramo "consegna" (cartella voci/).
+# Avvio: scrivere in VOCE.txt "cartella-video motore1,motore2 nota" e fare push.
+name: voce
+on:
+  push: {branches: [main], paths: [VOCE.txt]}
+permissions: {contents: write}
+jobs:
+  piano:
+    runs-on: ubuntu-latest
+    outputs: {v: "${{ steps.x.outputs.v }}", m: "${{ steps.x.outputs.m }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: |
+          read V M _ < VOCE.txt; echo "v=$V" >> $GITHUB_OUTPUT
+          echo "m=$(python3 -c "import json;print(json.dumps('$M'.split(',')))")" >> $GITHUB_OUTPUT
+  voce:
+    needs: piano
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {m: "${{ fromJson(needs.piano.outputs.m) }}"}}
+    env: {V: "${{ needs.piano.outputs.v }}", M: "${{ matrix.m }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg sox >/dev/null
+          case $M in qwen*) pip install -q qwen-tts;; *) pip install -q "setuptools<81" chatterbox-tts;; esac
+          pip install -q faster-whisper librosa soundfile
+          python comune/voce_ai.py "video/$V/testo.json" "$M" "/tmp/v/$V-$M" 2>&1 | tail -40
+          ffmpeg -y -loglevel error -i "/tmp/v/$V-$M/voce.wav" -b:a 192k "/tmp/v/$V-$M/voce.mp3"
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -q consegna; mkdir -p voci; cp -r "/tmp/v/$V-$M" voci/; git add voci; git commit -qm "Voce $V $M"
+          for i in 1 2 3 4 5; do git push -q origin consegna && break; sleep $((RANDOM%8+2)); git pull -q --rebase origin consegna; done
