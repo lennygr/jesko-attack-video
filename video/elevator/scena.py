@@ -328,5 +328,5 @@ def mossi(f):
     if i==5: return [RUO]
     return []
 def ancore(f):
-    z=CAR.location.z;v=Vector;return {'reg':v((XG-.10,YG-.05,ZG+.10)),'cuneo':v((.90,-.035,z-.40+.055)),'fune':v((.90,YG,z+1.9)),'dente':v((OX+.97,0,2.55))}
+    z=CAR.location.z;v=Vector;return {'reg':v((XG-.10,YG-.05,ZG+.10)),'cuneo':v((.872,.032-.0085*stato(f/FPS,quale(f/FPS))[2],z-.42+.055*stato(f/FPS,quale(f/FPS))[2])),'fune':v((.90,YG,z+1.9)),'dente':v((OX+.97,0,2.55))}
 if __name__=='__main__': principale(globals(),NF,mossi)

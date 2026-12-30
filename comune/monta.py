@@ -24,8 +24,15 @@ def scritta(im,s,w,sz,col,x,y,a,centro=False):
     m,o,c,l=_c[k];metti(im,m,o,c,x-10-(l/2 if centro else 0),y,a);return l
 YS=1395
 nudo=lambda x:x.lower().strip('.,?!:')
-def monta(Q,etichette,CALDE,FREDDE,opaco=.0):
-    P=lambda *a:os.path.join(Q,*a);V=json.load(open(P('tempi.json')));A=json.load(open(P('lavoro','ancore.json')));NF=len(A);ETI=etichette(V)
+def monta(Q,etichette,CALDE,FREDDE,unisci={}):
+    """unisci: {('eighteen','fifty-four,'):'1854,'} parole della voce scritte in altro modo"""
+    P=lambda *a:os.path.join(Q,*a);V=json.load(open(P('tempi.json')));A=json.load(open(P('lavoro','ancore.json')));NF=len(A)
+    for v in V:
+        L=v['parole']
+        for k,x in unisci.items():
+            for i in range(len(L)-len(k)+1):
+                if tuple(p[0] for p in L[i:i+len(k)])==tuple(k): L[i:i+len(k)]=[[x,L[i][1],L[i+len(k)-1][2]]];break
+    ETI=etichette(V)
     # gruppi di al massimo 3 parole, spezzati sulla punteggiatura
     G=[]
     for v in V:
@@ -35,7 +42,7 @@ def monta(Q,etichette,CALDE,FREDDE,opaco=.0):
             if len(c)==3 or p[0][-1] in '.,?:': G.append(c);c=[]
         if c: G.append(c)
     for i,g in enumerate(G):
-        if len(g)==1 and i and G[i-1][-1][0][-1] not in '.,?:' and len(G[i-1])<4: G[i-1]+=g;G[i]=None
+        if len(g)==1 and i and G[i-1][-1][0][-1] not in '.,?:' and len(G[i-1])<4 and sum(len(p[0]) for p in G[i-1]+g)<17: G[i-1]+=g;G[i]=None
     G=[g for g in G if g]
     def fotogramma(im,f):
         t=f/FPS
