@@ -39,3 +39,10 @@ Progetto indipendente, non affiliato a Bugatti.
 Come funziona una serratura a perni, 34 secondi, in inglese. Modello originale, costruito da zero con misure reali: spina 12,98 mm, passo perni 3,96 mm, scatto di profondità 0,381 mm (0,015 pollici, sistema Schlage: [scheda LSA Michigan](https://lsamichigan.org/Tech/KeyBittingSpecifications-TylerJThomas.pdf)). Lo schema con i fori disallineati è volutamente esagerato. Voce sintetica [Kokoro-82M](https://github.com/thewh1teagle/kokoro-onnx) (Apache 2.0); effetti e musica generati da `musica.py`.
 
 Font: Inter, licenza in `comune/font/`.
+
+## elevator
+Cosa succede se si spezzano i cavi di un ascensore (inglese, 34 s, 1080x1920). Modello interamente originale.
+- Fonti: How Stuff Works (limitatore, masse centrifughe, corona fissa), MSHA e Firgelli (cunei tirati dalla fune ferma), Science ABC (coefficiente di sicurezza delle funi 11-12, ASME A17.1), ASME, Otis e American Heritage (dimostrazione del 1854, balestra e denti nelle guide).
+- Semplificato o esagerato: la caduta iniziale dura piu del reale (il limitatore scatta poco sopra la velocita nominale), gioco e angolo dei cunei esagerati, disposizione delle parti indicativa, piattaforma di Otis ricostruita da descrizioni.
+- Voce: Qwen3-TTS 1.7B CustomVoice, voce "Ryan" (Apache 2.0), accelerata 1,16x; tempi delle parole misurati con Whisper. Prove in `consegna:voci/`.
+- Parti comuni ai nuovi video: `comune/scena_base.py`, `monta.py`, `audio.py`, `voce_ai.py`, `accelera.py`, `controlla.py`. Voci: scrivere `VOCE.txt`.
