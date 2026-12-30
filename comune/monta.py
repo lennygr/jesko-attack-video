@@ -23,6 +23,7 @@ def scritta(im,s,w,sz,col,x,y,a,centro=False):
     if k not in _c: f=F(w,sz);l=int(f.getlength(s))+20;i=Image.new('L',(l,int(sz*1.5)),0);b=Image.new('L',i.size,0);ImageDraw.Draw(i).text((10,4),s,font=f,fill=255);ImageDraw.Draw(b).text((10,4),s,font=f,fill=255,stroke_width=4);_c[k]=(np.asarray(i,np.float32)[...,None]/255,cv2.GaussianBlur(np.asarray(b,np.uint8),(0,0),1.8).astype(np.float32)[...,None]/255*.8,np.array(col,np.float32),l-20)
     m,o,c,l=_c[k];metti(im,m,o,c,x-10-(l/2 if centro else 0),y,a);return l
 YS=1395
+nudo=lambda x:x.lower().strip('.,?!:')
 def monta(Q,etichette,CALDE,FREDDE,opaco=.0):
     P=lambda *a:os.path.join(Q,*a);V=json.load(open(P('tempi.json')));A=json.load(open(P('lavoro','ancore.json')));NF=len(A);ETI=etichette(V)
     # gruppi di al massimo 3 parole, spezzati sulla punteggiatura
@@ -59,7 +60,7 @@ def monta(Q,etichette,CALDE,FREDDE,opaco=.0):
             for j,riga in enumerate(R_):
                 tot=sum(l for _,l in riga)+sp_*(len(riga)-1);x=(W-tot)/2;y=YS+(j-(len(R_)-1)/2)*104
                 for p,l in riga:
-                    on=t>=p[1]-.03;u=es(t,p[1]-.03,p[1]+.08);co=(AZ if p[0] in FREDDE else AR if p[0] in CALDE else BI)
+                    on=t>=p[1]-.03;u=es(t,p[1]-.03,p[1]+.08);co=(AZ if nudo(p[0]) in FREDDE else AR if nudo(p[0]) in CALDE else BI)
                     m,o,c,_=parola(p[0],co if on else BI);metti(im,m,o,c,x-14,y,1. if on else .42,1+.05*np.sin(np.pi*np.clip((t-p[1]+.03)/.16,0,1)) if on else 1.);x+=l+sp_
         scritta(im,'xrayanything',600,32,GR,W/2,1700,.8,True)
         return im

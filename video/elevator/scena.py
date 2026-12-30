@@ -243,7 +243,7 @@ def posa(f):
     for g in ('reg','regB','gfuneA'): vis(g,not ot)
     vis('regP',reg);vis('guide',not ot and not reg)
     vis('gfune',not ot);vis('gfuneR',not ot);vis('otis',ot);vis('otisC',ot);vis('otisN',ot);vis('otisF',ot);vis('otisG',ot)
-    CAR.location=(0,0,z);CW.location=(0,0,-14-z if i else -9)
+    CAR.location=(0,0,z);CW.location=(0,0,-17)
     # funi principali
     tg=CUT if i==0 else SNAP if i==2 else (99 if i<2 else -1)
     rit=[.0,.05,.02,.08,.035]
