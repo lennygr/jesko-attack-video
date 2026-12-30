@@ -305,9 +305,9 @@ def posa(f):
         o.hide_render=False;ve=Vector((-(1.2+2.6*r3)*(1 if x>0 else -1),q*(.1+1.3*r4)-.5,.2+2.4*r2));p=Vector((x-(.05 if x>0 else -.05),q*.012,z+su-.44+.10*r3))+ve*fa*.55+Vector((0,0,-4.9*fa*fa));o.location=p;o.rotation_quaternion=Vector((1,0,0)).rotation_difference((ve+Vector((0,0,-9.8*fa))).normalized());o.scale=(1.2,1,1) if i==8 else (3,2.2,2.2)
     # Otis
     if ot:
-        e=t-OTC;dr=-.080*min(1,max(0,e/.15))**2;PL.location=(0,0,.012+dr);g=ease(t,OTC,OTC+.09);BAL.scale=(1+.05*g,1,1-.62*g)
+        e=t-OTC;dr=-.080*min(1,max(0,e/.15))**2;su_=-.55*(1-ease(t,T[8]-.3,T[8]+2.3));PL.location=(0,0,.012+dr+su_);g=ease(t,OTC,OTC+.09);BAL.scale=(1+.05*g,1,1-.62*g)
         for d,s in DENT: d.location=(s*(-.055+.062*g),0,2.60);[colo(o,.9*ease(t,OTC+.05,OTC+.2)) for o in d.children]
-        GR['otisG'][0].hide_render=e<0;CSU.location=(0,0,2.60+.17+.012+(0 if e<0 else .05+7*e*e+1.5*e));CSU.hide_render=e>1.
+        GR['otisG'][0].hide_render=e<0;CSU.location=(0,0,su_+2.60+.17+.012+(0 if e<0 else .05+7*e*e+1.5*e));CSU.hide_render=e>1.
         GR['otisG'][0].scale=(1,1,1/(1-.62*g))
     LUX.location=(0,0,0);so=i in (6,7,8);LUS.location=(.93,0,z-.36)
     for o,(p,sx,en,c) in zip(LUS.children,SOT): o.data.energy=en*(1. if so else .0)*(1 if i!=8 else 1.3);o.hide_render=not so
