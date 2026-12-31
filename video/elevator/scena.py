@@ -243,7 +243,7 @@ def ruota(t,i):
     return 0,.05
 FASE=0.
 def posa(f):
-    t=f/FPS;i=quale(t);t0,a,b,fs,seg=SH[i];t1=SH[i+1][0] if i+1<len(SH) else DUR;u=min(1,(t-t0)/(t1-t0));u=.80*u+.20*(1-(1-u)**2.2)
+    t=max(0,f/FPS);i=quale(t);t0,a,b,fs,seg=SH[i];t1=SH[i+1][0] if i+1<len(SH) else DUR;u=min(1,(t-t0)/(t1-t0));u=.80*u+.20*(1-(1-u)**2.2)
     L=lambda p,q:np.array(p,float)*(1-u)+np.array(q,float)*u
     z,v,al=stato(t,i);P=L(a[0],b[0]);M=L(a[1],b[1]);fo=a[2]*(1-u)+b[2]*u
     if seg:

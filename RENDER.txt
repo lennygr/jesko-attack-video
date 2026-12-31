@@ -1,1 +1,1 @@
-elevator 18 bella
+elevator 0, blocco-mancante
