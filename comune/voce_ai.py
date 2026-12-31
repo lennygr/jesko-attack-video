@@ -9,7 +9,7 @@ if M.startswith('vox'):
     D={'uomo':'A man in his early thirties, American accent, casual and friendly, talking to a friend about something fascinating, natural pace, relaxed, conversational',
        'narratore':'A middle-aged American man, warm low voice, calm confident science documentary narrator, natural pace, subtle curiosity',
        'donna':'A young American woman, clear warm voice, curious and lively, explaining something surprising to a friend, natural pace'}[M.split('-')[1]]
-    def dici(k): return np.asarray(m.generate(text=f'({D}){TUTTO}',cfg_value=2.0,inference_timesteps=10,seed=11+k),np.float32).ravel(),m.tts_model.sample_rate
+    def dici(k): torch.manual_seed(11+k);np.random.seed(11+k);return np.asarray(m.generate(text=f'({D}){TUTTO}',cfg_value=2.0,inference_timesteps=10),np.float32).ravel(),m.tts_model.sample_rate
 elif M.startswith('qwen'):
     from qwen_tts import Qwen3TTSModel
     m=Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice',device_map='cpu',dtype=torch.float32,attn_implementation='sdpa')

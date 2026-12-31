@@ -2,19 +2,19 @@
 import sys,os;Q=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,os.path.join(Q,'..','..','comune'))
 from audio import *
 import re
-V=json.load(open(Q+'/tempi.json'));T=[v['t0']-.06 for v in V];DUR=round((V[-1]['t1']+.75)*30/60)*2.
+V=json.load(open(Q+'/tempi.json'));T=[v['t0']-.06 for v in V];DUR=round((V[-1]['t1']+.9)*30/60)*2.
 def w(i,p): return [x for x in V[i]['parole'] if re.sub(r'[^a-z]','',x[0].lower())==p][0][1]
-s=Traccia(Q,DUR);CUT=w(0,'cable')+.02;SNAP=w(2,'snap')-.02;TG=w(3,'spins')-.22;LOCK=w(4,'lock');STOP=w(5,'stops');YAN=w(6,'yanks');MOR=w(6,'rails')-.05;JAM=w(7,'jams');OTC=w(8,'cut')+.02
+s=Traccia(Q,DUR);CUT=w(0,'cable')+.02;SNAP=w(2,'snap')-.02;TG=w(3,'spinning')-.22;LOCK=w(4,'lock');STOP=w(5,'stops');YAN=w(6,'yanks');MOR=w(6,'rails')-.05;JAM=w(7,'tighter');OTC=w(8,'cut')+.02
 s.tagli(T[1:4]+[TG]+T[4:])
 def spezza(t,n=5,g=.5):
     for k,d in enumerate((0,.05,.02,.08,.035)[:n]): s.agg(s.corda(88+9*k),t+d,g/(1+.25*k),-.4+.2*k,.45)
 def vento(t,d,g,pic=.8): s.agg(s.soffio(d,260,1500,pic),t,g,0,.2)
 spezza(CUT);vento(CUT,1.15,.34);s.agg(s.stridio(.75),CUT+.93,.34,.1,.4);s.agg(s.colpo(52,.32),CUT+.93,.8,0,.5);s.agg(s.colpo(64,.25),CUT+1.62,.55,0,.5);s.agg(s.clic(620,.14,.9),CUT+1.62,.30,0,.6)
 for k in range(5): s.agg(s.clic(1500+90*k,.09),T[1]+.55+.09*k,.13,-.4+.2*k,.4)
-q=w(1,'single')-.10
+q=w(1,'any')-.10
 for m,d in ((62,0),(69,.07)): s.agg(s.nota(m),q+d,.09,0,.8)
 spezza(SNAP,5,.55);vento(SNAP,.9,.26,.9)
-s.agg(s.sfrega(w(3,'wheel')-T[3]-.2,900,9),T[3]+.1,.03,.2,.2)
+s.agg(s.sfrega(w(3,'spinning')-T[3]-.2,900,9),T[3]+.1,.03,.2,.2)
 def giri(t0,t1,a,b,g):   # ticchettio della ruota che accelera
     t=t0
     while t<t1: u=(t-t0)/(t1-t0);s.agg(s.clic(2300,.018,.8),t,g*(.6+.6*u),.1,.15);t+=1/(a+(b-a)*u)

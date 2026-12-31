@@ -45,5 +45,5 @@ class Traccia:
         w=wave.open(s.Q+'/voce.wav');v=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)/32768;v=resample_poly(v,R,w.getframerate());v=np.r_[v,np.zeros(max(0,s.N-len(v)))][:s.N];v=filt(v,80,'high');v=v+.20*filt(v,3000,'high')
         e=np.sqrt(np.maximum(0,filt(v**2,8)));v=v/np.maximum(1,(np.maximum(e,1e-5)/.11)**.45);v/=np.abs(v).max();du=1-.52*np.clip(filt(np.abs(v),5)/.07,0,1)
         Y=s.L*du[:,None]*mus+(s.FX+.5*REV)*(1-.30*(1-du)/.52)[:,None]*fx+v[:,None]*voce
-        Y=np.stack([filt(Y[:,c],30,'high') for c in (0,1)],1);t=np.arange(s.N)/R;Y*=np.clip((s.T-t)/.12,0,1)[:,None];Y=np.tanh(Y*1.35);Y*=.89/np.abs(Y).max()
+        Y=np.stack([filt(Y[:,c],30,'high') for c in (0,1)],1);t=np.arange(s.N)/R;Y*=np.clip((s.T-t)/.45,0,1)[:,None];Y=np.tanh(Y*1.35);Y*=.89/np.abs(Y).max()
         w=wave.open(out,'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes((Y*32767).astype('<i2').tobytes());w.close()

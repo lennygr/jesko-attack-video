@@ -4,7 +4,7 @@ Guide a T da 89x62x16 mm; cuneo e gioco dalla guida esagerati (angolo reale piu 
 import sys,os;_q=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[_q,os.path.join(_q,'..','..','comune')]
 bpy_vuoto=__import__('bpy');bpy_vuoto.ops.wm.read_factory_settings(use_empty=True)
 from scena_base import *
-FPS=30;V=Voce(_q);T=[V.t(i) for i in range(len(V.V))];w=V.p;DUR=V.V[-1]['t1']+.75;NF=int(round(DUR*FPS/60))*60;DUR=NF/FPS
+FPS=30;V=Voce(_q);T=[V.t(i) for i in range(len(V.V))];w=V.p;DUR=V.V[-1]['t1']+.9;NF=int(round(DUR*FPS/60))*60;DUR=NF/FPS
 # ================================================================= materiali
 attivo('acciaio',(.58,.60,.63),1,.24);attivo('fune',(.50,.52,.55),1,.34);attivo('cuneo',(.80,.56,.26),1,.26);attivo('leva',(.46,.49,.53),1,.3);attivo('peso',(.80,.56,.26),1,.26)
 nuovo_mat('guida',(.42,.44,.47),1,.30);nuovo_mat('telaio',(.10,.115,.14),.6,.42);nuovo_mat('blocco',(.30,.33,.38),.75,.40);nuovo_mat('muro',(.040,.046,.056),0,.8);nuovo_mat('solaio',(.075,.083,.098),0,.7)
@@ -160,6 +160,9 @@ obj('cordaS',tf(fune(.017,3.6,.13,20,.012),Tr(0,0,0)),'corda','otisF',OT);CSU=GR
 OT1=obj('elisha',persona('u2',True),'manichino','otis',PL,(-.10,-.05,0),liscio=80);OT1.rotation_euler=(0,0,-.15)
 cil_=[tf(tornio([(0,.175),(.012,.178),(.018,.108),(.20,.112),(.205,.105)],56),XaZ)];h=obj('cilindro',cil_[0],'nerol','otis',OT1,(0,-.005,1.755));h.rotation_euler=(.06,0,0)
 for a,b in (((.38,.10,0),(.74,.46,.34)),((.42,.13,.34),(.68,.39,.58))): tavola(a,b,'legno',PL,.012)
+nuovo_mat('folla',(.035,.040,.050),0,.6);_f=persona('folla')
+for x,y,z,a in ((-1.05,-1.75,-1.86,.1),(-.55,-2.05,-1.72,-.1),(-.02,-1.80,-1.90,.2),(.50,-2.05,-1.75,0),(1.02,-1.80,-1.84,-.2),(-.30,-2.45,-1.95,.1),(.78,-2.50,-1.97,-.1),(-.85,-2.60,-1.93,.15)):
+    o=obj('folla',_f,'folla','otis',OT,(x,y,z),liscio=80);o.rotation_euler=(0,0,pi+a)
 # scintille
 RND=random.Random(8);_s=tf(cil(.0016,-.02,.02,6,0),Matrix.Identity(4));SCI=[]
 for k in range(110): o=obj('sci',_s,'scintilla','sci',None,liscio=0);o.rotation_mode='QUATERNION';SCI.append((o,RND.random(),RND.random(),RND.random(),RND.random(),k%4))
@@ -178,11 +181,11 @@ def caduta(tau,t1,t2):
     v=G_*t1;u=min(tau,t2)-t1;a=v/(t2-t1);return .5*G_*t1**2+v*u-.5*a*u*u,v-a*u
 F1,F2=.95,1.62
 SNAP=w(2,'snap')-.02
-TAG4=w(3,'spins')-.22         # stacco sulla ruota
+TAG4=w(3,'spinning')-.22         # stacco sulla ruota
 LOCK=w(4,'lock')              # la massa aggancia
 STOP=w(5,'stops')
 YAN=w(6,'yanks');MOR=w(6,'rails')-.05
-JAM=w(7,'jams')
+JAM=w(7,'tighter')
 OTC=w(8,'cut')+.02
 SH=[ # inizio, (camera, mira, focale), (camera, mira, focale), f, segue la cabina
  (0,((-1.75,-3.9,3.0),(0,0,.95),41),((-1.45,-3.75,2.75),(0,0,.95),41),6,1),
@@ -194,8 +197,8 @@ SH=[ # inizio, (camera, mira, focale), (camera, mira, focale), f, segue la cabin
  (T[5],((.30,-1.30,-.80),(.86,-.14,-.52),46),((.40,-1.18,-.70),(.86,-.14,-.53),48),4,1),
  (T[6],((.26,-.20,-.44),(.90,0,-.405),54),((.32,-.05,-.40),(.90,0,-.395),58),4,1),
  (T[7],((.22,-.42,-.52),(.92,0,-.42),46),((-.32,-1.85,-.72),(.56,0,-.10),40),4,1),
- (T[8],((OX-1.0,-3.35,.95),(OX,0,1.05),40),((OX-.55,-3.05,1.15),(OX,0,1.10),40),6,0),
- (T[9],((OX+.30,-1.25,2.35),(OX+.72,0,2.46),44),((OX-.05,-2.6,1.75),(OX+.10,0,1.85),42),5,0)]
+ (T[8],((OX-1.35,-4.35,.35),(OX,0,.95),42),((OX+.55,-3.15,.95),(OX,0,1.12),40),6,0),
+ (T[9],((OX+.30,-1.25,2.35),(OX+.72,0,2.46),44),((OX-.55,-3.3,1.25),(OX,0,1.45),40),5,0)]
 sm=lambda u:u*u*(3-2*u)
 def quale(t): return max(k for k,s in enumerate(SH) if s[0]<=t+1e-6)
 def stato(t,i):
@@ -225,7 +228,7 @@ def ruota(t,i):
     return 0,.05
 FASE=0.
 def posa(f):
-    t=f/FPS;i=quale(t);t0,a,b,fs,seg=SH[i];t1=SH[i+1][0] if i+1<len(SH) else DUR;u=min(1,(t-t0)/(t1-t0));u=.45*u+.55*(1-(1-u)**2.2)
+    t=f/FPS;i=quale(t);t0,a,b,fs,seg=SH[i];t1=SH[i+1][0] if i+1<len(SH) else DUR;u=min(1,(t-t0)/(t1-t0));u=.80*u+.20*(1-(1-u)**2.2)
     L=lambda p,q:np.array(p,float)*(1-u)+np.array(q,float)*u
     z,v,al=stato(t,i);P=L(a[0],b[0]);M=L(a[1],b[1]);fo=a[2]*(1-u)+b[2]*u
     if seg:
@@ -251,12 +254,12 @@ def posa(f):
         tk=tg+rit[k];rotta=t>=tk;zt=ATT+.50
         g=0
         if i==1:
-            s_=w(1,'single')-.10;g=ease(t,s_,s_+.3) if k==2 else 0
+            s_=w(1,'any')-.10;g=ease(t,s_,s_+.3) if k==2 else 0
         FV[k].hide_render=ot or reg or rotta;MZ[k].hide_render=ot or reg or not rotta;FL[k].hide_render=ot or reg or rotta;ALTO[k].hide_render=ot or reg or not rotta or t>tk+.9
         for o in (FV[k],FL[k]): colo(o,0,g)
         FL[k].location=(XF[k],0,z+ATT+3.0);FL[k].scale=(1,1,max(.01,ZT-(z+ATT+3.0)))
         if i==1 and k!=2:  # le altre funi si allentano e spariscono dal carico
-            s_=w(1,'single')-.10;e=ease(t,s_,s_+.35);FV[k].hide_render=e>.98;FL[k].hide_render=e>.98;FV[k].location=(XF[k],0,ATT+3.2*e*e);FL[k].location.z+=3.2*e*e
+            s_=w(1,'any')-.10;e=ease(t,s_,s_+.35);FV[k].hide_render=e>.98;FL[k].hide_render=e>.98;FV[k].location=(XF[k],0,ATT+3.2*e*e);FL[k].location.z+=3.2*e*e
         else: FV[k].location=(XF[k],0,ATT)
         if rotta:
             q=t-tk;MZ[k].rotation_euler=(.35*math.exp(-q*3)*sin(q*22+k),.35*math.exp(-q*3)*cos(q*19+k),.6*math.exp(-q*2.5)*sin(q*15));e=1-math.exp(-q*14);MZ[k].scale=(.2+.8*e,.2+.8*e,1.25-.25*e)
