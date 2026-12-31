@@ -16,7 +16,7 @@ elif M.startswith('kokoro'):      # kokoro-af_bella: la voce scelta per gli shor
     from kokoro_onnx import Kokoro
     from anni import anno
     m=Kokoro('/tmp/kokoro-v1.0.onnx','/tmp/voices-v1.0.bin')
-    def dici(k): a,r=m.create(re.sub(r'\b(1[0-9]{3}|20[0-9]{2})\b',lambda x:anno(int(x[1])),TUTTO),voice=M.split('-')[1],speed=1.06+.02*k,lang='en-us');return np.asarray(a,np.float32).ravel(),r
+    def dici(k): a,r=m.create(re.sub(r'\b(1[0-9]{3}|20[0-9]{2})\b',lambda x:anno(int(x[1])),TUTTO),voice=M.split('-')[1],speed=1.09+.02*k,lang='en-us');return np.asarray(a,np.float32).ravel(),r
 elif M.startswith('qwen'):
     from qwen_tts import Qwen3TTSModel
     m=Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice',device_map='cpu',dtype=torch.float32,attn_implementation='sdpa')
@@ -47,7 +47,7 @@ def pause(a,r,mx=.34):
     return out
 best=None
 for k in range(3):
-    a,r=dici(k);a=pause(a,r);H,q=ascolta(a,r);d=len(a)/r;print('ripresa',k,'riconosciuto',round(q,3),'durata',round(d,1),'|',''.join(w.word for w in H),flush=True)
+    a,r=dici(k);a=pause(a,r,.26 if M.startswith('kokoro') else .34);H,q=ascolta(a,r);d=len(a)/r;print('ripresa',k,'riconosciuto',round(q,3),'durata',round(d,1),'|',''.join(w.word for w in H),flush=True)
     if best is None or q>best[0]+.01: best=(q,a,H,r)
     if q>.985: break
 q,a,H,R=best;S=TUTTO.split();h=[norm(w.word) for w in H];c=[None]*len(S);d=len(a)/R
