@@ -61,7 +61,7 @@ def monta(Q,etichette,CALDE,FREDDE,unisci={},contatori=lambda V:[]):
             if t0<=t<=t1:
                 a=es(t,t0,t0+.12)*(1-es(t,t1-.2,t1));n,un,co=fn(t);n=str(n);l1=F(700,150).getlength(n);l2=F(600,54).getlength(un);x=cx-(l1+18+l2)/2;scritta(im,n,700,150,co,x,cy,a);scritta(im,un,600,54,co,x+l1+18,cy+92,a)
         for i,g in enumerate(G):
-            fine=min(g[-1][2]+.18,G[i+1][0][1]-.02 if i+1<len(G) else 99)
+            fine=min(g[-1][2]+.18,G[i+1][0][1]-.03 if i+1<len(G) else 99)
             if not g[0][1]-.03<=t<fine: continue
             L=[parola(p[0],BI)[3] for p in g];sp_=27;R_=[[]];ll=0
             for p,l in zip(g,L):
