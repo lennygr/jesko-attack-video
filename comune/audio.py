@@ -1,5 +1,5 @@
 """Suoni generati e missaggio con la voce: parte comune. Ogni video crea Traccia(cartella, durata), aggiunge effetti e chiama scrivi(file)."""
-import numpy as np,json,wave
+import numpy as np,json,wave,subprocess,os
 from scipy.signal import butter,sosfilt,fftconvolve,resample_poly
 R=48000;hz=lambda m:440*2**((m-69)/12);x_=lambda d:np.arange(int(d*R))/R
 def filt(x,f,k='low',o=2): return sosfilt(butter(o,f,k,fs=R,output='sos'),x)
@@ -40,6 +40,17 @@ class Traccia:
             if b%2==0: x=x_(.3);s.agg(np.sin(2*np.pi*(48*x+90/28*(1-np.exp(-x*28))))*np.exp(-x/.1)*np.minimum(1,x/.002),t,.26*i,0,0,s.L)
             for h in (0,.5*B,.75*B): x=x_(.24);f=hz(a[0]);s.agg(filt(np.tanh(1.7*(np.sin(2*np.pi*f*x)+.4*np.sin(4*np.pi*f*x)))*np.exp(-x/.10)*np.minimum(1,x/.004),500),t+h,.13*i,0,0,s.L)
             n=int(.05*R);s.agg(filt(s.rum(n),8000,'high')*np.exp(-np.arange(n)/R/.014),t+.5*B,.035*i,.3,.1,s.L)
+    # musica con strumenti campionati FluidR3 (licenza MIT), come negli shorts
+    def strumento(s,c,pg): s.__dict__.setdefault('EV',[]).append((0,-1,c,pg,0))
+    def suona(s,c,p,t,d,v):
+        if d>0: s.EV+=[(t,1,c,int(p),int(v)),(t+d,0,c,int(p),0)]
+    def orchestra(s,g=.33):
+        import mido
+        m=mido.MidiFile(ticks_per_beat=480);tr=mido.MidiTrack();m.tracks.append(tr);pt=0
+        for t,k,c,p,v in sorted(s.EV,key=lambda x:(x[0],x[1])):
+            q=int(round(mido.second2tick(max(0,t),480,500000)));dt=q-pt;pt=q;tr.append(mido.Message('program_change',channel=c,program=p,time=dt) if k<0 else mido.Message('note_on',channel=c,note=p,velocity=v,time=dt))
+        m.save('/tmp/m.mid');sf2=next(f for f in ('/usr/share/sounds/sf2/FluidR3_GM.sf2',) if os.path.exists(f));subprocess.check_call(['fluidsynth','-ni','-g','.7','-r',str(R),'-T','wav','-O','s16','-F','/tmp/m.wav',sf2,'/tmp/m.mid'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        w=wave.open('/tmp/m.wav');a=np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2)/32768.;a=np.vstack([a,np.zeros((s.N,2))])[:s.N];s.L+=a/np.abs(a).max()*g
     def scrivi(s,out,voce=.80,fx=.95,mus=.95):
         n=int(1.7*R);ir=np.stack([filt(s.rum(n),6000)*np.exp(-np.arange(n)/R/.36) for _ in 'lr'],1);ir/=np.sqrt((ir**2).sum(0));REV=np.stack([fftconvolve(s.SE[:,c],ir[:,c])[:s.N] for c in (0,1)],1)
         w=wave.open(s.Q+'/voce.wav');v=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)/32768;v=resample_poly(v,R,w.getframerate());v=np.r_[v,np.zeros(max(0,s.N-len(v)))][:s.N];v=filt(v,80,'high');v=v+.20*filt(v,3000,'high')

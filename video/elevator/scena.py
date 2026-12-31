@@ -164,6 +164,7 @@ nuovo_mat('folla',(.035,.040,.050),0,.6);_f=persona('folla')
 for x,y,z,a in ((-1.05,-1.75,-1.86,.1),(-.55,-2.05,-1.72,-.1),(-.02,-1.80,-1.90,.2),(.50,-2.05,-1.75,0),(1.02,-1.80,-1.84,-.2),(-.30,-2.45,-1.95,.1),(.78,-2.50,-1.97,-.1),(-.85,-2.60,-1.93,.15)):
     o=obj('folla',_f,'folla','otis',OT,(x,y,z),liscio=80);o.rotation_euler=(0,0,pi+a)
 # citta di vetro: grattacieli ai raggi X con gli ascensori accesi
+CX=90.
 nuovo_mat('vetroc',(.10,.13,.17),.5,.25);raggiX('torre','vetroc',1.,BLU,.55);nuovo_mat('pianoc',(.16,.19,.24),.3,.5);luce('vano_l',(.02,.62,1),1.3);luce('cabL',(1,.30,.03),7);rc=random.Random(12);ASC=[]
 for ix in range(-4,5):
     for iy in range(4):
@@ -211,7 +212,7 @@ SH=[ # inizio, (camera, mira, focale), (camera, mira, focale), f, segue la cabin
  (T[7],((.22,-.42,-.52),(.92,0,-.42),46),((-.32,-1.85,-.72),(.56,0,-.10),40),4,1),
  (T[8],((OX-1.35,-4.35,.35),(OX,0,.95),42),((OX+.55,-3.15,.95),(OX,0,1.12),40),6,0),
  (T[9],((OX+.30,-1.25,2.35),(OX+.72,0,2.46),44),((OX-.05,-2.1,1.85),(OX+.25,0,1.98),42),5,0),
- (SKY,((CX-1.5,-15,1.2),(CX,0,6.5),30),((CX+1.2,-17.5,8.5),(CX,0,7.2),30),9,0)]
+ (SKY,((CX-1.8,-11.5,1.0),(CX,0,4.3),30),((CX+1.4,-14.2,8.0),(CX,0,4.9),30),9,0)]
 SKY_=0
 sm=lambda u:u*u*(3-2*u)
 def quale(t): return max(k for k,s in enumerate(SH) if s[0]<=t+1e-6)

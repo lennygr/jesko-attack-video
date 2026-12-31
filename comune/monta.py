@@ -24,7 +24,7 @@ def scritta(im,s,w,sz,col,x,y,a,centro=False):
     m,o,c,l=_c[k];metti(im,m,o,c,x-10-(l/2 if centro else 0),y,a);return l
 YS=1395
 nudo=lambda x:x.lower().strip('.,?!:')
-def monta(Q,etichette,CALDE,FREDDE,unisci={}):
+def monta(Q,etichette,CALDE,FREDDE,unisci={},contatori=lambda V:[]):
     """unisci: {('eighteen','fifty-four,'):'1854,'} parole della voce scritte in altro modo"""
     P=lambda *a:os.path.join(Q,*a);V=json.load(open(P('tempi.json')));A=json.load(open(P('lavoro','ancore.json')));NF=len(A)
     for v in V:
@@ -32,7 +32,7 @@ def monta(Q,etichette,CALDE,FREDDE,unisci={}):
         for k,x in unisci.items():
             for i in range(len(L)-len(k)+1):
                 if tuple(p[0] for p in L[i:i+len(k)])==tuple(k): L[i:i+len(k)]=[[x,L[i][1],L[i+len(k)-1][2]]];break
-    ETI=etichette(V)
+    ETI=etichette(V);CON=contatori(V)      # contatori: (inizio, fine, funzione(t)->(numero, unita, colore), x, y)
     # gruppi di al massimo 3 parole, spezzati sulla punteggiatura
     G=[]
     for v in V:
@@ -57,6 +57,9 @@ def monta(Q,etichette,CALDE,FREDDE,unisci={}):
             x,y=A[f][an][0]*W,A[f][an][1]*H;l=scritta(im,s1,700,64,co,tx,ty,a)
             if s2: scritta(im,s2,600,36,BI,tx+2,ty-46,a)
             q=es(t,t0,t0+.3);yb=ty+86;o=im.copy();cv2.line(o,(int(tx),yb),(int(tx+l*q),yb),co,5,cv2.LINE_AA);cv2.line(o,(int(tx),yb),(int(tx+(x-tx)*q),int(yb+(y-yb)*q)),co,5,cv2.LINE_AA);cv2.circle(o,(int(x),int(y)),int(11*q),co,-1,cv2.LINE_AA);im=cv2.addWeighted(o,a,im,1-a,0)
+        for t0,t1,fn,cx,cy in CON:
+            if t0<=t<=t1:
+                a=es(t,t0,t0+.12)*(1-es(t,t1-.2,t1));n,un,co=fn(t);n=str(n);l1=F(700,150).getlength(n);l2=F(600,54).getlength(un);x=cx-(l1+18+l2)/2;scritta(im,n,700,150,co,x,cy,a);scritta(im,un,600,54,co,x+l1+18,cy+92,a)
         for i,g in enumerate(G):
             fine=min(g[-1][2]+.18,G[i+1][0][1]-.02 if i+1<len(G) else 99)
             if not g[0][1]-.03<=t<fine: continue
