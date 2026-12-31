@@ -1,7 +1,9 @@
 """Voce naturale in un'unica ripresa (niente frasi incollate) + tempi reali delle parole (Whisper). Gira su GitHub Actions.
  python voce_ai.py testo.json motore cartella_uscita
  motori: kokoro-af_bella | vox-uomo | vox-narratore | vox-donna | qwen-Aiden | qwen-Ryan | chatterbox"""
-import sys,json,re,os,difflib,numpy as np,soundfile as sf,torch
+import sys,json,re,os,difflib,numpy as np,soundfile as sf
+try: import torch
+except ImportError: torch=None
 F=json.load(open(sys.argv[1]));F=[x if isinstance(x,str) else x[0] for x in F];M=sys.argv[2];O=sys.argv[3];os.makedirs(O,exist_ok=True);TUTTO=' '.join(F)
 if M.startswith('vox'):
     from voxcpm import VoxCPM

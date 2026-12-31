@@ -163,6 +163,17 @@ for a,b in (((.38,.10,0),(.74,.46,.34)),((.42,.13,.34),(.68,.39,.58))): tavola(a
 nuovo_mat('folla',(.035,.040,.050),0,.6);_f=persona('folla')
 for x,y,z,a in ((-1.05,-1.75,-1.86,.1),(-.55,-2.05,-1.72,-.1),(-.02,-1.80,-1.90,.2),(.50,-2.05,-1.75,0),(1.02,-1.80,-1.84,-.2),(-.30,-2.45,-1.95,.1),(.78,-2.50,-1.97,-.1),(-.85,-2.60,-1.93,.15)):
     o=obj('folla',_f,'folla','otis',OT,(x,y,z),liscio=80);o.rotation_euler=(0,0,pi+a)
+# citta di vetro: grattacieli ai raggi X con gli ascensori accesi
+nuovo_mat('vetroc',(.10,.13,.17),.5,.25);raggiX('torre','vetroc',1.,BLU,.55);nuovo_mat('pianoc',(.16,.19,.24),.3,.5);luce('vano_l',(.02,.62,1),1.3);luce('cabL',(1,.30,.03),7);rc=random.Random(12);ASC=[]
+for ix in range(-4,5):
+    for iy in range(4):
+        x=CX+ix*2.25+rc.uniform(-.3,.3)+(iy%2)*.9;y=iy*2.6+rc.uniform(-.3,.3);l=rc.uniform(1.15,1.75);h=rc.uniform(4.5,9)+iy*2.2+4.5*math.exp(-(ix/1.6)**2)*(iy>0)
+        if iy==0: h*=.55
+        sc((x-l/2,y-l/2,-3),(x+l/2,y+l/2,h),'torre','citta',None,.02);n=int((h+3)/.42)
+        obj('pian',unisci([scatola((x-l*.47,y-l*.47,-3+.42*k),(x+l*.47,y+l*.47,-3+.42*k+.045),0,0) for k in range(1,n)]),'pianoc','citta',None,liscio=0)
+        if h>7: obj('gug',tf(cil(.03,h,h+l*1.1,10),XaZ,Tr(x,y)),'telaio','citta')
+        for q in ((-.22,.22) if l>1.4 else (0,)):
+            sc((x+q*l-.02,y-l*.5-.02,-3),(x+q*l+.02,y-l*.5,h-.1),'vano_l','citta',None,0);o=obj('cabc',scatola((-.085,-.05,0),(.085,.02,.27),0,0),'cabL','citta',None,(x+q*l,y-l*.5-.03,0),liscio=0);ASC.append((o,-2.6,h-.6,rc.random()*9,rc.uniform(1.6,3.)))
 # scintille
 RND=random.Random(8);_s=tf(cil(.0016,-.02,.02,6,0),Matrix.Identity(4));SCI=[]
 for k in range(110): o=obj('sci',_s,'scintilla','sci',None,liscio=0);o.rotation_mode='QUATERNION';SCI.append((o,RND.random(),RND.random(),RND.random(),RND.random(),k%4))
@@ -173,22 +184,23 @@ FAR=[((-2.2,-3.2,2.6),1.6,190,(1,1,1)),((2.4,-2.6,.4),1.4,95,(.8,.89,1)),((-1.2,
 SOT=[((-1.5,-.9,-.55),.8,24,(1,1,1)),((-.75,-.05,-.12),.25,5,(1,.97,.93)),((-.35,.9,-.8),.6,14,(.7,.85,1)),((-.5,-.35,-.9),.5,9,(.9,.95,1))]
 LUX=faretti(FAR);LUS=faretti(SOT);CAM=camera(.02)
 # ================================================================= regia
-CUT=w(0,'cable')+.02;G_=9.81
+CUT=.34;G_=9.81
 def caduta(tau,t1,t2):
     """spazio percorso: caduta libera fino a t1, frenata costante fino a t2"""
     if tau<=0: return 0,0
     if tau<t1: return .5*G_*tau**2,G_*tau
     v=G_*t1;u=min(tau,t2)-t1;a=v/(t2-t1);return .5*G_*t1**2+v*u-.5*a*u*u,v-a*u
-F1,F2=.95,1.62
-SNAP=w(2,'snap')-.02
+F1,F2=1.15,1.95
+SNAP=w(2,'all')-.05
 TAG4=w(3,'spinning')-.22         # stacco sulla ruota
 LOCK=w(4,'lock')              # la massa aggancia
 STOP=w(5,'stops')
 YAN=w(6,'yanks');MOR=w(6,'rails')-.05
 JAM=w(7,'tighter')
 OTC=w(8,'cut')+.02
+SKY=w(9,'and')-.05;CX=90.
 SH=[ # inizio, (camera, mira, focale), (camera, mira, focale), f, segue la cabina
- (0,((-1.75,-3.9,3.0),(0,0,.95),41),((-1.45,-3.75,2.75),(0,0,.95),41),6,1),
+ (0,((-1.75,-3.9,3.0),(0,0,.95),41),((-1.05,-2.75,2.05),(0,0,1.02),43),6,1),
  (T[1],((-.95,-1.25,4.05),(0,0,3.02),42),((.55,-1.35,3.75),(0,0,3.06),46),3,1),
  (T[2],((-.8,-1.55,4.30),(0,0,2.95),40),((-.7,-1.45,4.20),(0,0,2.95),40),4,1),
  (T[3],((2.05,-3.75,1.9),(.42,0,.95),42),((1.75,-3.55,1.2),(.45,0,.95),42),5,1),
@@ -198,14 +210,16 @@ SH=[ # inizio, (camera, mira, focale), (camera, mira, focale), f, segue la cabin
  (T[6],((.26,-.20,-.44),(.90,0,-.405),54),((.32,-.05,-.40),(.90,0,-.395),58),4,1),
  (T[7],((.22,-.42,-.52),(.92,0,-.42),46),((-.32,-1.85,-.72),(.56,0,-.10),40),4,1),
  (T[8],((OX-1.35,-4.35,.35),(OX,0,.95),42),((OX+.55,-3.15,.95),(OX,0,1.12),40),6,0),
- (T[9],((OX+.30,-1.25,2.35),(OX+.72,0,2.46),44),((OX-.55,-3.3,1.25),(OX,0,1.45),40),5,0)]
+ (T[9],((OX+.30,-1.25,2.35),(OX+.72,0,2.46),44),((OX-.05,-2.1,1.85),(OX+.25,0,1.98),42),5,0),
+ (SKY,((CX-1.5,-15,1.2),(CX,0,6.5),30),((CX+1.2,-17.5,8.5),(CX,0,7.2),30),9,0)]
+SKY_=0
 sm=lambda u:u*u*(3-2*u)
 def quale(t): return max(k for k,s in enumerate(SH) if s[0]<=t+1e-6)
 def stato(t,i):
     """quota e velocita della cabina, alzata dei cunei 0-1, angolo massa 0-1, scorrimento della fune sottile"""
     z=v=0;al=ma=0;fr_=None
     if i==0:
-        s,v=caduta(t-CUT,F1,F2);z=-s;al=ease(t,CUT+F1-.10,CUT+F1+.06)
+        s,v=caduta(t-CUT,F1,F2);z=-s-.5*min(t,CUT);al=ease(t,CUT+F1-.10,CUT+F1+.06)
     elif i==2: s,v=caduta(t-SNAP,9,10);z=-s
     elif i==3: v=.55;z=-1.6-(t-T[3])*v
     elif i==4: z=-3-(t-TAG4)*.55
@@ -234,18 +248,20 @@ def posa(f):
     if seg:
         zc=z
         if i==0:   # la camera resta indietro e poi recupera
-            zc=-caduta(t-CUT-.10,F1,F2+.12)[0]
+            zc=-caduta(t-CUT-.10,F1,F2+.12)[0]-.5*min(t,CUT)
             sc_=.022*max(0,1-abs(t-CUT-F1-.3)/.45);P=P+np.array((sin(t*71),0,cos(t*83)))*sc_
         if i==2: zc=z*.10
         if i==6: zc=stato(t,6)[0]
         P=P+np.array((0,0,zc));M=M+np.array((0,0,zc if i!=2 else z*.45))
     if i==9: k=.012*max(0,1-abs(t-OTC-.16)/.12);P=P+np.array((0,0,k*sin(t*90)))
     guarda(CAM,P,M,fo,fs)
-    ot=i>=9;reg=i in (4,5)
+    sky=i==11;ot=i>=9;reg=i in (4,5)
     for g in ('vano','guide','cab','cabF','arcata','attacco','uomo','parac','cunei','leve','leveF','cw'): vis(g,not ot and not (reg and g!='vano' and g!='guide'))
     for g in ('reg','regB','gfuneA'): vis(g,not ot)
     vis('regP',reg);vis('guide',not ot and not reg)
-    vis('gfune',not ot);vis('gfuneR',not ot);vis('otis',ot);vis('otisC',ot);vis('otisN',ot);vis('otisF',ot);vis('otisG',ot)
+    vis('gfune',not ot);vis('gfuneR',not ot);[vis(g,ot and not sky) for g in ('otis','otisC','otisN','otisF','otisG')];vis('citta',sky)
+    if sky:
+        for o,z0,z1,fa,pe in ASC: q=((t+fa)/pe)%2;q=q if q<1 else 2-q;o.location.z=z0+(z1-z0)*sm(q)
     CAR.location=(0,0,z);CW.location=(0,0,-17)
     # funi principali
     tg=CUT if i==0 else SNAP if i==2 else (99 if i<2 else -1)
@@ -307,26 +323,27 @@ def posa(f):
         if fa>.05+.16*min(1,v/2.): o.hide_render=True;continue
         o.hide_render=False;ve=Vector((-(1.2+2.6*r3)*(1 if x>0 else -1),q*(.1+1.3*r4)-.5,.2+2.4*r2));p=Vector((x-(.05 if x>0 else -.05),q*.012,z+su-.44+.10*r3))+ve*fa*.55+Vector((0,0,-4.9*fa*fa));o.location=p;o.rotation_quaternion=Vector((1,0,0)).rotation_difference((ve+Vector((0,0,-9.8*fa))).normalized());o.scale=(1.2,1,1) if i==8 else (3,2.2,2.2)
     # Otis
-    if ot:
-        e=t-OTC;dr=-.080*min(1,max(0,e/.15))**2;su_=-.55*(1-ease(t,T[8]-.3,T[8]+2.3));PL.location=(0,0,.012+dr+su_);g=ease(t,OTC,OTC+.09);BAL.scale=(1+.05*g,1,1-.62*g)
+    if ot and not sky:
+        e=t-OTC;dr=-.080*min(1,max(0,e/.15))**2;su_=-.55*(1-ease(t,T[8]-.3,OTC-.5));PL.location=(0,0,.012+dr+su_);g=ease(t,OTC,OTC+.09);BAL.scale=(1+.05*g,1,1-.62*g)
         for d,s in DENT: d.location=(s*(-.055+.062*g),0,2.60);[colo(o,.9*ease(t,OTC+.05,OTC+.2)) for o in d.children]
         GR['otisG'][0].hide_render=e<0;CSU.location=(0,0,su_+2.60+.17+.012+(0 if e<0 else .05+7*e*e+1.5*e));CSU.hide_render=e>1.
         GR['otisG'][0].scale=(1,1,1/(1-.62*g))
     LUX.location=(0,0,0);so=i in (6,7,8);LUS.location=(.93,0,z-.36)
     for o,(p,sx,en,c) in zip(LUS.children,SOT): o.data.energy=en*(1. if so else .0)*(1 if i!=8 else 1.3);o.hide_render=not so
-    if ot: LUX.location=(OX,0,0);LUX.scale=(1,1,1)
+    if sky: LUX.location=(CX,-4,5);LUX.scale=(5,)*3
+    elif ot: LUX.location=(OX,0,0);LUX.scale=(1,1,1)
     elif reg: LUX.location=(XG,YG,ZG);LUX.scale=(.42,)*3
     elif i in (6,7,8): LUX.location=(.93,0,z-.36);LUX.scale=(.42,)*3
     elif i in (1,2): LUX.location=(0,0,z+1.9);LUX.scale=(.75,)*3
     else: LUX.location=(0,0,z);LUX.scale=(1,1,1)
-    ener=1.15 if ot else .2 if (reg or i in (6,7,8)) else .6 if i in (1,2) else 1.
+    ener=26. if sky else 1.15 if ot else .2 if (reg or i in (6,7,8)) else .6 if i in (1,2) else 1.
     for o,(p,sx,en,c) in zip(LUX.children,FAR): o.data.energy=en*ener
 SEGNO=1.
 GTOP=[obj('gt',tf(fune(RS,1.5,.10,16,.01),Tr(0,0,ZG-1.5)),'fune','gfuneA'),obj('gt2',tf(fune(RS,1.5,.10,16,.01),Tr(.90+2*RG,YG,ZG-1.5)),'fune','gfuneA')]
 def mossi(f):
     t=f/FPS;i=quale(t)
     if any(abs(t-s[0])<.045 for s in SH[1:]) : return []
-    if i==0 and CUT-.02<t<CUT+F2: return [CAR,CAM]
+    if i==0 and t<CUT+F2: return [CAR,CAM]
     if i==2 and t>SNAP+.1: return [CAR,CAM]
     if i==5: return [RUO]
     return []
