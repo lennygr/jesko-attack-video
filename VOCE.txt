@@ -1,1 +1,1 @@
-elevator qwen-Ryan,qwen-Aiden,chatterbox prova2
+elevator vox-uomo,vox-narratore,vox-donna,qwen-Aiden,chatterbox ripresa-unica

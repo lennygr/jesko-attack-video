@@ -27,9 +27,9 @@ jobs:
         with: {python-version: "3.11"}
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg sox >/dev/null
-          case $M in qwen*) pip install -q qwen-tts;; *) pip install -q "setuptools<81" chatterbox-tts;; esac
+          case $M in qwen*) pip install -q qwen-tts;; vox*) pip install -q voxcpm;; *) pip install -q "setuptools<81" chatterbox-tts;; esac
           pip install -q faster-whisper librosa soundfile
-          python comune/voce_ai.py "video/$V/testo.json" "$M" "/tmp/v/$V-$M" 2>&1 | tail -40
+          python comune/voce_ai.py "video/$V/testo.json" "$M" "/tmp/v/$V-$M" 2>&1 | tr "\r" "\n" | grep -vE "it/s|s/it" | tail -40
           ffmpeg -y -loglevel error -i "/tmp/v/$V-$M/voce.wav" -b:a 192k "/tmp/v/$V-$M/voce.mp3"
           git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git checkout -q consegna; mkdir -p voci; cp -r "/tmp/v/$V-$M" voci/; git add voci; git commit -qm "Voce $V $M"
