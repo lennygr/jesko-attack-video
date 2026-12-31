@@ -1,6 +1,6 @@
 """Voce naturale in un'unica ripresa (niente frasi incollate) + tempi reali delle parole (Whisper). Gira su GitHub Actions.
  python voce_ai.py testo.json motore cartella_uscita
- motori: vox-uomo | vox-narratore | vox-donna | qwen-Aiden | qwen-Ryan | chatterbox"""
+ motori: kokoro-af_bella | vox-uomo | vox-narratore | vox-donna | qwen-Aiden | qwen-Ryan | chatterbox"""
 import sys,json,re,os,difflib,numpy as np,soundfile as sf,torch
 F=json.load(open(sys.argv[1]));F=[x if isinstance(x,str) else x[0] for x in F];M=sys.argv[2];O=sys.argv[3];os.makedirs(O,exist_ok=True);TUTTO=' '.join(F)
 if M.startswith('vox'):
@@ -10,6 +10,11 @@ if M.startswith('vox'):
        'narratore':'A middle-aged American man, warm low voice, calm confident science documentary narrator, natural pace, subtle curiosity',
        'donna':'A young American woman, clear warm voice, curious and lively, explaining something surprising to a friend, natural pace'}[M.split('-')[1]]
     def dici(k): torch.manual_seed(11+k);np.random.seed(11+k);return np.asarray(m.generate(text=f'({D}){TUTTO}',cfg_value=2.0,inference_timesteps=10),np.float32).ravel(),m.tts_model.sample_rate
+elif M.startswith('kokoro'):      # kokoro-af_bella: la voce scelta per gli shorts
+    from kokoro_onnx import Kokoro
+    from anni import anno
+    m=Kokoro('/tmp/kokoro-v1.0.onnx','/tmp/voices-v1.0.bin')
+    def dici(k): a,r=m.create(re.sub(r'\b(1[0-9]{3}|20[0-9]{2})\b',lambda x:anno(int(x[1])),TUTTO),voice=M.split('-')[1],speed=1.06+.02*k,lang='en-us');return np.asarray(a,np.float32).ravel(),r
 elif M.startswith('qwen'):
     from qwen_tts import Qwen3TTSModel
     m=Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice',device_map='cpu',dtype=torch.float32,attn_implementation='sdpa')

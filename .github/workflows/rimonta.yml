@@ -15,8 +15,8 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           read R V LL _ < RIMONTA.txt; echo "v=$V" >> $GITHUB_OUTPUT
-          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
-          pip install -q bpy==5.3.1 scipy opencv-python-headless pillow
+          sudo apt-get update -qq; sudo apt-get install -y -qq fluidsynth fluid-soundfont-gm ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
+          pip install -q bpy==5.3.1 scipy opencv-python-headless pillow mido
           cd "video/$V"; mkdir -p lavoro pronti; gh run download "$R" -p 'blocco-*' -D /tmp/s; find /tmp/s -name 'b*.mp4' -exec cp {} lavoro/ \;
           python scena.py ancore lavoro/ancore.json >/dev/null
           GUADAGNO=-3.1dB; [ -f parametri.sh ] && . ./parametri.sh

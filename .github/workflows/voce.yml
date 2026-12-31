@@ -27,7 +27,7 @@ jobs:
         with: {python-version: "3.11"}
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg sox >/dev/null
-          case $M in qwen*) pip install -q qwen-tts;; vox*) pip install -q "torch==2.8.0" "torchaudio==2.8.0" --index-url https://download.pytorch.org/whl/cpu; pip install -q voxcpm "torch==2.8.0" "torchaudio==2.8.0";; *) pip install -q "setuptools<81" chatterbox-tts;; esac
+          case $M in kokoro*) pip install -q kokoro-onnx; for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl -sSL -o /tmp/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done;; qwen*) pip install -q qwen-tts;; vox*) pip install -q "torch==2.8.0" "torchaudio==2.8.0" --index-url https://download.pytorch.org/whl/cpu; pip install -q voxcpm "torch==2.8.0" "torchaudio==2.8.0";; *) pip install -q "setuptools<81" chatterbox-tts;; esac
           pip install -q faster-whisper librosa soundfile
           python comune/voce_ai.py "video/$V/testo.json" "$M" "/tmp/v/$V-$M" 2>&1 | tr "\r" "\n" | grep -vE "it/s|s/it" | tail -40
           ffmpeg -y -loglevel error -i "/tmp/v/$V-$M/voce.wav" -b:a 192k "/tmp/v/$V-$M/voce.mp3"
