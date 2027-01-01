@@ -42,7 +42,7 @@ def monta(Q,etichette,CALDE,FREDDE,unisci={},contatori=lambda V:[]):
             if len(c)==3 or p[0][-1] in '.,?:': G.append(c);c=[]
         if c: G.append(c)
     for i,g in enumerate(G):
-        if len(g)==1 and i and G[i-1][-1][0][-1] not in '.,?:' and len(G[i-1])<4 and sum(len(p[0]) for p in G[i-1]+g)<17: G[i-1]+=g;G[i]=None
+        if len(g)==1 and i and G[i-1] and G[i-1][-1][0][-1] not in '.,?:' and len(G[i-1])<4 and sum(len(p[0]) for p in G[i-1]+g)<17: G[i-1]+=g;G[i]=None
     G=[g for g in G if g]
     def fotogramma(im,f):
         t=f/FPS

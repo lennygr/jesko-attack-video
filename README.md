@@ -53,3 +53,8 @@ Come funziona la cintura di sicurezza (inglese, 40 s, 1080x1920). Modello origin
 - Fonti: brevetti USA 6834822 (sensore a sfera, barra di torsione), 5622327 (massa oscillante sullo srotolamento rapido), 5529258 (pretensionatore pirotecnico), 9079565 (limitatore di carico).
 - Semplificato: sfera e leva in scala maggiore, pretensionatore a cremagliera (ne esistono altri tipi), fasi separate che in un urto quasi si sovrappongono, non tutte le auto hanno tutti i dispositivi.
 - Voce Kokoro `af_bella`, musica con strumenti FluidR3. `comune/stringi.py` accorcia le pause senza cambiare velocita.
+
+## click-pen
+Come funziona la penna a scatto (inglese, 38 s, 1080x1920). Modello originale, proporzioni indicative.
+`clic.py` simula il meccanismo (pulsante, rotella, nervature) ed e' usato da scena, montaggio e musica.
+Fonti: descrizione del meccanismo Parker Jotter (noahodyssey.commons.gc.cuny.edu, makezine.com); rotazione del refill (fountainpennetwork.com, forum); usura piu' uniforme (brevetto US 3941490, meccanismo diverso).
