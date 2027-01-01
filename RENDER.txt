@@ -1,1 +1,1 @@
-elevator 0, blocco-mancante
+seat-belt 20 definitivo

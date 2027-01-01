@@ -47,3 +47,9 @@ Cosa succede se si spezzano i cavi di un ascensore (inglese, 36 s, 1080x1920). M
 - Voce: Kokoro-82M `af_bella` (Apache 2.0), un'unica ripresa; tempi delle parole misurati con Whisper. Prove in `consegna:voci/`.
 - Musica: scritta per il video, strumenti FluidR3 (MIT). Contatore: velocita della caduta della scena (caduta libera 1,15 s, poi frenata).
 - Parti comuni ai nuovi video: `comune/scena_base.py`, `monta.py`, `audio.py`, `voce_ai.py`, `accelera.py`, `controlla.py`. Voci: scrivere `VOCE.txt`.
+
+## seat-belt
+Come funziona la cintura di sicurezza (inglese, 40 s, 1080x1920). Modello originale, proporzioni indicative.
+- Fonti: brevetti USA 6834822 (sensore a sfera, barra di torsione), 5622327 (massa oscillante sullo srotolamento rapido), 5529258 (pretensionatore pirotecnico), 9079565 (limitatore di carico).
+- Semplificato: sfera e leva in scala maggiore, pretensionatore a cremagliera (ne esistono altri tipi), fasi separate che in un urto quasi si sovrappongono, non tutte le auto hanno tutti i dispositivi.
+- Voce Kokoro `af_bella`, musica con strumenti FluidR3. `comune/stringi.py` accorcia le pause senza cambiare velocita.
