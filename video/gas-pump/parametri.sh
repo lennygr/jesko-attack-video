@@ -1,5 +1,5 @@
 # 30 fps, qualita alta, solo inglese
-BLOCCO=30
+BLOCCO=20
 FPS=30
 LARG=1080
 CAMP=32

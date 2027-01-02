@@ -120,7 +120,7 @@ _Rf=Matrix(((DX.x,SU.x,0,0),(0,0,-1,0),(DX.z,SU.z,0,0),(0,0,0,1)))
 ANE=obj('foro',tf(tf(tornio([(0,.20),(.03,.30),(.06,.30),(.06,.20)],48,True),XaZ),_Rf,Tr(*(tp(0,-1.03,FO_)))),'anello','foro',NOZ,liscio=40);obj('foroN',tf(tf(tornio([(.0,1e-4),(.0,.2),(.035,.2),(.035,1e-4)],32),XaZ),_Rf,Tr(*(tp(0,-1.02,FO_)))),'nerog','foro0',NOZ,liscio=40)
 # ================================================================= gocce di carburante e bolle d'aria in moto lungo percorsi
 rg=np.random.default_rng(5)
-_b=bmesh.new();bmesh.ops.create_icosphere(_b,subdivisions=2,radius=1);IV=N3([v.co[:] for v in _b.verts]);IF=N3([[v.index for v in f.verts] for f in _b.faces]);_b.free()
+_b=bmesh.new();bmesh.ops.create_icosphere(_b,subdivisions=3,radius=1);IV=N3([v.co[:] for v in _b.verts]);IF=N3([[v.index for v in f.verts] for f in _b.faces]);_b.free()
 class Flusso:
     """C: lista di percorsi (punti, raggio relativo della sezione); le gocce accelerano dove la sezione e' stretta"""
     def __init__(s,n,mat,gr,PP,per,r,all_):
