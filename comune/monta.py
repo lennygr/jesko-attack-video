@@ -53,7 +53,7 @@ def monta(Q,etichette,CALDE,FREDDE,unisci={},contatori=lambda V:[]):
         for t0,t1,an,s1,s2,co,(tx,ty) in ETI:
             if not t0<=t<=t1: continue
             a=es(t,t0,t0+.2)*(1-es(t,t1-.15,t1))
-            if an is None: scritta(im,s1,600,34,co,tx,ty,a,True);continue
+            if an is None: scritta(im,s1,600,s2 or 34,co,tx,ty,a,True);continue   # senza linea: s2 = misura del testo
             x,y=A[f][an][0]*W,A[f][an][1]*H;l=scritta(im,s1,700,64,co,tx,ty,a)
             if s2: scritta(im,s2,600,36,BI,tx+2,ty-46,a)
             q=es(t,t0,t0+.3);yb=ty+86;o=im.copy();cv2.line(o,(int(tx),yb),(int(tx+l*q),yb),co,5,cv2.LINE_AA);cv2.line(o,(int(tx),yb),(int(tx+(x-tx)*q),int(yb+(y-yb)*q)),co,5,cv2.LINE_AA);cv2.circle(o,(int(x),int(y)),int(11*q),co,-1,cv2.LINE_AA);im=cv2.addWeighted(o,a,im,1-a,0)

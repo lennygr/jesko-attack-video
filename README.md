@@ -63,3 +63,8 @@ Fonti: descrizione del meccanismo Parker Jotter (noahodyssey.commons.gc.cuny.edu
 In `video/<nome>/parametri.sh`: `BLOCCO=30`, `LARG=1080`, `CAMP=32`, `export ALTA=1`. In `RENDER.txt` il numero di blocchi raddoppia (38 s = 38 blocchi).
 Render a 1080x1920 nativi invece di 720x1280 ingranditi, parti accese meno piatte, riduzione del rumore piu' precisa. Ogni fotogramma costa circa 2,3 volte tanto.
 Senza questi parametri i video vecchi si rifanno come prima. Prove locali: `ALTA=1 python scena.py lista ...`.
+
+## gas-pump
+Come fa la pistola della benzina a fermarsi da sola, e perche' il beccuccio diesel e' piu' largo (inglese, 46 s, 1080x1920, qualita' alta). Modello originale, parti ingrandite.
+`pistola.py` calcola la catena membrana, perno, sfere, stantuffo, leva, valvola ed e' usato da scena, montaggio e musica.
+Fonti: brevetti US 3085600, US 3946773, US 3996977, US 4276916 (meccanismo); US 10081241 e SAE J285 (beccucci da 13/16 e 15/16 di pollice).
