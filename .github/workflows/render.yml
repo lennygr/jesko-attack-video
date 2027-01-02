@@ -29,8 +29,8 @@ jobs:
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
           pip install -q bpy==5.3.1 scipy
       - run: |
-          BLOCCO=60; FPS=24; [ -f "video/$V/parametri.sh" ] && . "video/$V/parametri.sh"
-          python "video/$V/scena.py" render $((B*BLOCCO)) $((B*BLOCCO+BLOCCO)) $PWD/out 2>&1 | grep -E 'FOTOGRAMMA|rror|Trace'
+          BLOCCO=60; FPS=24; LARG=720; CAMP=28; export ALTA=0; [ -f "video/$V/parametri.sh" ] && . "video/$V/parametri.sh"
+          python "video/$V/scena.py" render $((B*BLOCCO)) $((B*BLOCCO+BLOCCO)) $PWD/out $LARG $CAMP 2>&1 | grep -E 'FOTOGRAMMA|rror|Trace'
           test $(ls out | wc -l) = $BLOCCO
           ffmpeg -loglevel error -framerate $FPS -start_number $((B*BLOCCO)) -i out/f%04d.png -c:v libx264 -preset slow -crf 9 -pix_fmt yuv444p $(printf 'b%02d.mp4' $B)
       - uses: actions/upload-artifact@v4

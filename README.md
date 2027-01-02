@@ -58,3 +58,8 @@ Come funziona la cintura di sicurezza (inglese, 40 s, 1080x1920). Modello origin
 Come funziona la penna a scatto (inglese, 38 s, 1080x1920). Modello originale, proporzioni indicative.
 `clic.py` simula il meccanismo (pulsante, rotella, nervature) ed e' usato da scena, montaggio e musica.
 Fonti: descrizione del meccanismo Parker Jotter (noahodyssey.commons.gc.cuny.edu, makezine.com); rotazione del refill (fountainpennetwork.com, forum); usura piu' uniforme (brevetto US 3941490, meccanismo diverso).
+
+## Qualita' alta (dal video della pistola della benzina in poi)
+In `video/<nome>/parametri.sh`: `BLOCCO=30`, `LARG=1080`, `CAMP=32`, `export ALTA=1`. In `RENDER.txt` il numero di blocchi raddoppia (38 s = 38 blocchi).
+Render a 1080x1920 nativi invece di 720x1280 ingranditi, parti accese meno piatte, riduzione del rumore piu' precisa. Ogni fotogramma costa circa 2,3 volte tanto.
+Senza questi parametri i video vecchi si rifanno come prima. Prove locali: `ALTA=1 python scena.py lista ...`.

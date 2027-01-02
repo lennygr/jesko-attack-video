@@ -2,6 +2,7 @@
 import sys,os,json,time,re
 from base import *
 S=bpy.context.scene
+ALTA=os.environ.get('ALTA')=='1'   # qualita' alta (parametri.sh): 1080 nativi, accensioni meno piatte
 AZZ=(.02,.62,1);ARA=(1,.20,.012);BLU=(.30,.52,.78)
 def attivo(n,col,met,ruv,forza=.55):
     """rosso del colore oggetto = arancione, verde = azzurro"""
@@ -13,7 +14,7 @@ def attivo(n,col,met,ruv,forza=.55):
         else: x.inputs['A'].default_value=(*col,1)
         t.links.new(s.outputs[ch],x.inputs['Factor']);pr=x.outputs['Result']
     t.links.new(pr,b.inputs['Base Color']);t.links.new(pr,b.inputs['Emission Color'])
-    a=t.nodes.new('ShaderNodeMath');a.operation='ADD';t.links.new(s.outputs[0],a.inputs[0]);t.links.new(s.outputs[1],a.inputs[1]);k=t.nodes.new('ShaderNodeMath');k.operation='MULTIPLY';k.inputs[1].default_value=forza;t.links.new(a.outputs[0],k.inputs[0]);t.links.new(k.outputs[0],b.inputs['Emission Strength'])
+    a=t.nodes.new('ShaderNodeMath');a.operation='ADD';t.links.new(s.outputs[0],a.inputs[0]);t.links.new(s.outputs[1],a.inputs[1]);k=t.nodes.new('ShaderNodeMath');k.operation='MULTIPLY';k.inputs[1].default_value=forza*(.38 if ALTA else 1);t.links.new(a.outputs[0],k.inputs[0]);t.links.new(k.outputs[0],b.inputs['Emission Strength'])
     MAT[n]=m;return m
 def luce(n,c,k):
     m=D.materials.new(n);m.use_nodes=True;t=m.node_tree;t.nodes.clear();o=t.nodes.new('ShaderNodeOutputMaterial');e=t.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(*c,1);e.inputs[1].default_value=k;t.links.new(e.outputs[0],o.inputs[0]);MAT[n]=m;return e
@@ -62,6 +63,7 @@ class Voce:
 def imposta(larg=720,camp=28,FPS=30,esp=.2):
     r=S.render;r.engine='CYCLES';y=S.cycles;y.device='CPU';y.samples=camp;y.use_adaptive_sampling=True;y.adaptive_threshold=.03;y.use_denoising=True;y.denoiser='OPENIMAGEDENOISE'
     y.max_bounces=6;y.diffuse_bounces=2;y.glossy_bounces=4;y.transmission_bounces=2;y.transparent_max_bounces=20;y.caustics_reflective=False;y.caustics_refractive=False;y.sample_clamp_indirect=4
+    if ALTA: y.adaptive_threshold=.02;y.denoising_prefilter='ACCURATE';y.denoising_input_passes='RGB_ALBEDO_NORMAL'
     r.resolution_x=larg;r.resolution_y=larg*16//9;r.resolution_percentage=100;r.use_persistent_data=True;r.fps=FPS;r.image_settings.file_format='PNG';r.image_settings.compression=20
     S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure=esp
 def principale(G,NF,mossi=None):

@@ -79,10 +79,14 @@ def monta(Q,etichette,CALDE,FREDDE,unisci={},contatori=lambda V:[]):
             T=[cv2.resize(fotogramma(cv2.cvtColor(cv2.imread(f'{sys.argv[5]}/f{f:04d}.png'),cv2.COLOR_BGR2RGB),f),(540,960),interpolation=cv2.INTER_AREA) for f in (int(x) for x in sys.argv[3].split(','))]
             n=6;T+=[np.zeros_like(T[0])]*(-len(T)%n);cv2.imwrite(sys.argv[4],cv2.cvtColor(np.vstack([np.hstack(T[i:i+n]) for i in range(0,len(T),n)]),cv2.COLOR_RGB2BGR),[1,88])
         else:
-            open('/tmp/l.txt','w').write(''.join(f"file '{os.path.abspath(P('lavoro','b%02d.mp4'%i))}'\n" for i in range(NF//BL)))
+            # durata e misura dei blocchi si leggono dai file (720x1280 o 1080x1920, 60 o 30 fotogrammi)
+            import glob
+            B_=sorted(glob.glob(P('lavoro','b[0-9][0-9].mp4')));assert B_ and [os.path.basename(b) for b in B_]==['b%02d.mp4'%i for i in range(len(B_))],'blocchi mancanti'
+            LA,AL=[int(x) for x in sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',B_[0]],text=True).strip().split(',')[:2]]
+            open('/tmp/l.txt','w').write(''.join(f"file '{os.path.abspath(b)}'\n" for b in B_))
             i=sp.Popen(['ffmpeg','-loglevel','error','-f','concat','-safe','0','-i','/tmp/l.txt','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=sp.PIPE)
-            o=sp.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-i',P('lavoro','musica.wav'),'-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart','-t',str(NF/FPS),sys.argv[2]],stdin=sp.PIPE)
+            o=sp.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-i',P('lavoro','musica.wav'),'-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','slow','-crf','15','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart','-t',str(NF/FPS),sys.argv[2]],stdin=sp.PIPE)
             for f in range(NF):
-                b=i.stdout.read(1280*720*3);assert len(b)==1280*720*3,f
-                o.stdin.write(fotogramma(np.frombuffer(b,np.uint8).reshape(1280,720,3),f).tobytes())
+                b=i.stdout.read(LA*AL*3);assert len(b)==LA*AL*3,f
+                o.stdin.write(fotogramma(np.frombuffer(b,np.uint8).reshape(AL,LA,3),f).tobytes())
             assert not i.stdout.read(1);o.stdin.close();o.wait();print('fatto',sys.argv[2])
